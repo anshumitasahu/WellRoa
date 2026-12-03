@@ -17,4 +17,10 @@ model User {
   name     String
   email    String @unique
   password String
+
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt()
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
 }
