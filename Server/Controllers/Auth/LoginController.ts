@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import { prisma } from "../../lib/prismaClient";
+import { generateToken } from "../../Utils/jwt";
+import { Cookie } from "bun";
 
 export const Login = async (req: Request, res: Response) => {
     try {
@@ -19,16 +21,35 @@ export const Login = async (req: Request, res: Response) => {
             }
         })
 
+        if (!LoginUser) {
+            return res.status(400).json({
+                success: false,
+                message: "No user exists",
+                data: null
+            })
+        }
+
+
+        const token = generateToken(LoginUser?.id);
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        })
+
         return res.status(200).json({
             success: true,
-            message: "Login Successfull",
+            message: "Login Successful",
             data: {
                 id: LoginUser?.id,
                 name: LoginUser?.name,
                 email: LoginUser?.email,
                 createdAt: LoginUser?.createdAt,
                 createdBy: LoginUser?.createdBy,
-                isAcitve: LoginUser?.isActive
+                isAcitve: LoginUser?.isActive,
+                Cookie: token
             }
         })
     } catch (error) {

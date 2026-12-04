@@ -3,14 +3,19 @@ import { useState } from "react";
 import type { UserLogin } from "../../types/types";
 import axios from "axios";
 import { API_ROUTES } from "../../lib/api";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    const navigate = useNavigate()
+
     const loginUser = useMutation({
         mutationFn: async (data: UserLogin) => {
-            const res = await axios.post<Response>(API_ROUTES.USELOGINROUTES.POST, data)
+            const res = await axios.post<Response>(API_ROUTES.USELOGINROUTES.POST, data, {
+                withCredentials: true 
+            })
 
             return res.data
         },
@@ -18,6 +23,7 @@ export default function Login() {
             alert("Login Successfull");
             setEmail("");
             setPassword("");
+            navigate("/home")
         }
     })
 
