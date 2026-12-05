@@ -3,7 +3,7 @@ export interface Response {
     message: string
 }
 
-export interface baseEntity {
+export interface BaseEntity {
     id: string
     createdAt: Date
     updatedAt: Date
@@ -17,8 +17,12 @@ export interface UserLogin {
     password: string
 }
 
-export interface User {
+export interface User extends BaseEntity {
     name: string
     email: string
     password: string
+}
+
+export interface UserQueryResponse extends Response {
+    data: User[]
 }

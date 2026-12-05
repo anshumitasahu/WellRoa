@@ -1,6 +1,30 @@
+import { useQuery } from "@tanstack/react-query"
+import axios from "axios"
 import { Bell, MoveRight, PawPrint, TextAlignJustify, User } from "lucide-react"
+import type { UserQueryResponse } from "../../types/types"
+import { API_ROUTES } from "../../lib/api"
+
+export const useGetUsersQuery = () => {
+    return useQuery({
+        queryKey: ["get-users"],
+        queryFn: async () => {
+            const res = await axios.get<UserQueryResponse>(API_ROUTES.GETUSER.GET, {
+                withCredentials: true
+            })
+
+            return res.data;
+        }
+    })
+}
 
 export default function HomePage() {
+    const { data, isLoading, isError } = useGetUsersQuery();
+
+    const user = data?.data ?? null;
+
+    if (isLoading) return <div className="p-4 text-center">Loading...</div>;
+    if (isError) return <div className="p-4 text-center text-red-500">Failed to load user</div>;
+
     return (
         <div className="">
             <div className="p-2 pb-10 flex justify-between items-center bg-[url('./images.jpeg')] bg-cover bg-cneter bg-no-repeat">

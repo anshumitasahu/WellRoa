@@ -2,6 +2,7 @@ console.log("Hello via Bun!");
 
 import express, { type Express, type Request, type Response } from 'express';
 import cors from "cors";
+import cookieParser from "cookie-parser"
 import RegisterRoutes from "./Routes/ReegisterRoutes";
 import LoginRoutes from "./Routes/LoginRouter";
 import UserRoutes from "./Routes/UserRoutes"
@@ -14,6 +15,8 @@ app.use(cors({
     origin: true,
     credentials: true
 }));
+
+app.use(cookieParser());
 
 app.use('/auth', RegisterRoutes);
 app.use('/auth/user', LoginRoutes);
