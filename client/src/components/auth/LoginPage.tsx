@@ -14,7 +14,7 @@ export default function Login() {
     const loginUser = useMutation({
         mutationFn: async (data: UserLogin) => {
             const res = await axios.post<Response>(API_ROUTES.USELOGINROUTES.POST, data, {
-                withCredentials: true 
+                withCredentials: true
             })
 
             return res.data
@@ -54,6 +54,7 @@ export default function Login() {
             </div>
             <button
                 onClick={handleLoginUser}
+                className="bg-pink-200"
             >
                 Login
             </button>

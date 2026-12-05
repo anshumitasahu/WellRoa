@@ -10,7 +10,7 @@ const PORT = 3000;
 
 app.use(express.json());
 app.use(cors({
-    origin: ["http://localhost:5173", "https://hoppscotch.io"],
+    origin: true,
     credentials: true
 }));
 
