@@ -4,6 +4,7 @@ import express, { type Express, type Request, type Response } from 'express';
 import cors from "cors";
 import RegisterRoutes from "./Routes/ReegisterRoutes";
 import LoginRoutes from "./Routes/LoginRouter";
+import UserRoutes from "./Routes/UserRoutes"
 
 const app: Express = express();
 const PORT = 3000;
@@ -16,6 +17,7 @@ app.use(cors({
 
 app.use('/auth', RegisterRoutes);
 app.use('/auth/user', LoginRoutes);
+app.use('/user', UserRoutes);
 
 
 
