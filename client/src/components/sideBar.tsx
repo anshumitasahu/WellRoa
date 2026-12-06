@@ -31,7 +31,7 @@ export default function SideBar() {
                 <li>
                     <button onClick={setIsOpen}>
                         <NavLink to="/medicine-inventory">
-                            Medicene Inventroy
+                            Medicine Inventroy
                         </NavLink>
                     </button>
                 </li>

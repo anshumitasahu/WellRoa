@@ -13,14 +13,107 @@ datasource db {
 }
 
 model User {
-  id       String @id @default(uuid())
-  name     String
-  email    String @unique
-  password String
+  id          String   @id @default(uuid())
+  name        String
+  email       String   @unique
+  dateOfBirth DateTime
+  password    String
+
+  createdAt      DateTime        @default(now())
+  createdBy      String          @default("System")
+  updatedAt      DateTime        @updatedAt()
+  updatedBy      String          @default("System")
+  isActive       Boolean         @default(true)
+  healthProfiles HealthProfile[]
+  medicines      Medicine[]
+}
+
+model Medicine {
+  id                String   @id @default(uuid())
+  userId            String
+  name              String
+  genericName       String
+  dateOfManufacture DateTime
+  dateOfExpiry      DateTime
+  usage             String
+
+  quantityType      MedicineUnit
+  initialQuantity   Int
+  remainingQuantity Int
+  conditionTreated  String?
+
+  ongoingMedicines OngoingMedicine[]
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
   createdBy String   @default("System")
-  updatedAt DateTime @updatedAt()
+  updatedAt DateTime @updatedAt
   updatedBy String   @default("System")
   isActive  Boolean  @default(true)
+}
+
+model HealthProfile {
+  id          String            @id @default(uuid())
+  userId      String
+  name        String
+  dateOfBirth DateTime
+  type        HealthProfileType
+
+  ongoingHealthIssue String?
+  medicalHistory     String?
+
+  ongoingMedicines OngoingMedicine[]
+  vaccines         Vaccine[]
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model OngoingMedicine {
+  id              String    @id @default(uuid())
+  medicineId      String
+  healthProfileId String?
+  startedAt       DateTime
+  takingMedicine  Boolean   @default(true)
+  discontinuedAt  DateTime?
+  dosage          String
+  frequency       String
+  endDate         DateTime?
+
+  medicine      Medicine       @relation(fields: [medicineId], references: [id])
+  healthProfile HealthProfile? @relation(fields: [healthProfileId], references: [id], onDelete: Cascade)
+}
+
+model Vaccine {
+  id              String @id @default(uuid())
+  healthProfileId String
+  takingFor       String
+
+  healthProfile HealthProfile @relation(fields: [healthProfileId], references: [id], onDelete: Cascade)
+  vaccineDoses  VaccineDose[]
+}
+
+model VaccineDose {
+  id            String    @id @default(uuid())
+  vaccineId     String
+  doseNumber    Int
+  scheduledDate DateTime
+  takenAt       DateTime?
+  notes         String?
+
+  vaccine Vaccine @relation(fields: [vaccineId], references: [id], onDelete: Cascade)
+
+  @@unique([vaccineId, doseNumber])
+}
+
+enum HealthProfileType {
+  HUMAN
+  PET
+}
+
+enum MedicineUnit {
+  TABLETS
+  ML
+  PACKETS
+  BOTTLES
 }

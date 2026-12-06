@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Login from "./components/auth/LoginPage"
 import HomePage from "./components/pages/HomePage"
 import Profile from "./components/pages/Profile"
-import MedicineInventory from "./components/pages/MediceneInventory"
+import MedicineInventory from "./components/pages/MedicineInventory"
 
 function App() {
 
