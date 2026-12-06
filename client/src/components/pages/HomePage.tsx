@@ -48,6 +48,11 @@ export default function HomePage() {
             </div>
             <div className="p-3 rounded-t-4xl -mt-5 bg-white">
                 <div>
+                    <h1 className="font-bold text-2xl text-center pt-2">
+                        Welcome, {user?.name}!
+                    </h1>
+                </div>
+                <div>
                     <h2 className="p-2 text-semibold">
                         Profiles:
                     </h2>
