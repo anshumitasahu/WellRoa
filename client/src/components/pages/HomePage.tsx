@@ -1,23 +1,9 @@
-import { useQuery } from "@tanstack/react-query"
-import axios from "axios"
 import { Bell, MoveRight, PawPrint, TextAlignJustify, User } from "lucide-react"
-import type { UserQueryResponse } from "../../types/types"
-import { API_ROUTES } from "../../lib/api"
 import SideBar from "./sideBar";
 import { useOpenSideBar } from "../../../Store";
+import { useGetUsersQuery } from "../../utils/GetUsers";
 
-export const useGetUsersQuery = () => {
-    return useQuery({
-        queryKey: ["get-users"],
-        queryFn: async () => {
-            const res = await axios.get<UserQueryResponse>(API_ROUTES.GETUSER.GET, {
-                withCredentials: true
-            })
 
-            return res.data;
-        }
-    })
-}
 
 export default function HomePage() {
     const isOpen = useOpenSideBar((state) => state.isOpen)
