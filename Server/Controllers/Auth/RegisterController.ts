@@ -11,7 +11,7 @@ export const UserRegister = async (req: Request, res: Response) => {
                 name,
                 email,
                 password,
-                dateOfBirth
+                dateOfBirth: new Date(req.body.dateOfBirth)
             }
         });
 
@@ -30,9 +30,11 @@ export const UserRegister = async (req: Request, res: Response) => {
             data: user
         })
     } catch (error) {
+        console.log("RegisterController:", error)
         return res.status(400).json({
             success: false,
-            message: "User can not be Registered"
+            message: "User can not be Registered",
+            data: error
         })
     }
 };
