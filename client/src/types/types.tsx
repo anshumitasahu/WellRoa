@@ -24,5 +24,5 @@ export interface User extends BaseEntity {
 }
 
 export interface UserQueryResponse extends Response {
-    data: User[]
+    data: User
 }
