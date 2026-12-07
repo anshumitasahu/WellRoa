@@ -20,6 +20,9 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
                 userId,
                 dateOfBirth: new Date(req.body.dateOfBirth),
                 type
+            },
+            include: {
+                user: true
             }
         })
 
@@ -39,7 +42,20 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
 
 export const GetHealthProfile = async (req: Request, res: Response) => {
     try {
-        const getHealthProfile = await prisma.healthProfile.findMany();
+        const userId = req.user?.id;
+
+        if (!userId) {
+            return res.status(400).json({
+                success: false,
+                message: "UserId not found"
+            })
+        }
+
+        const getHealthProfile = await prisma.healthProfile.findMany({
+            where: {
+                userId: userId
+            }
+        });
 
         return res.status(200).json({
             success: true,
@@ -47,10 +63,11 @@ export const GetHealthProfile = async (req: Request, res: Response) => {
             data: getHealthProfile
         })
     } catch (error) {
+        console.log("GetHealthProfile:", error)
         return res.status(500).json({
             success: true,
             message: "Internal Error: GetHealthProfile",
-            data: null
+            data: error
         })
     }
 }
