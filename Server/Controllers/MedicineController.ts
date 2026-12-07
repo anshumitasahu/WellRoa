@@ -39,17 +39,24 @@ export const CreateMedicine = async (req: Request, res: Response) => {
             data: createMedicine
         })
     } catch (error) {
+        console.log("CreateError:", error)
         return res.status(500).json({
             success: false,
             message: "Internal Error: CreateMedicine",
-            data: null
+            data: error
         })
     }
 }
 
 export const GetMedicine = async (req: Request, res: Response) => {
     try {
-        const getMedicine = await prisma.medicine.findMany();
+        const userId = req.user?.id
+
+        const getMedicine = await prisma.medicine.findMany({
+            where: {
+                userId
+            }
+        });
 
         return res.status(200).json({
             success: true,
