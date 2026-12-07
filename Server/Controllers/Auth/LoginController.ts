@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "../../lib/prismaClient";
 import { generateToken } from "../../Utils/jwt";
-import { Cookie } from "bun";
 
 export const Login = async (req: Request, res: Response) => {
     try {

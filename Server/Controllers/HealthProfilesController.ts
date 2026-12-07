@@ -18,7 +18,7 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
             data: {
                 name,
                 userId,
-                dateOfBirth,
+                dateOfBirth: new Date(req.body.dateOfBirth),
                 type
             }
         })
