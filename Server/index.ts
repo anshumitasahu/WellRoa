@@ -8,6 +8,7 @@ import LoginRoutes from "./Routes/Auth/LoginRouter";
 import UserRoutes from "./Routes/UserRoutes";
 import HealthProfileRoutes from "./Routes/HealthProfileRoutes";
 import MedicineRoutes from "./Routes/MedicineRoutes";
+import OngoingMedicine from "./Routes/OngoingMedicine";
 
 const app: Express = express();
 const PORT = 3000;
@@ -24,7 +25,8 @@ app.use('/auth', RegisterRoutes);
 app.use('/auth/user', LoginRoutes);
 app.use('/user', UserRoutes);
 app.use('/api/healthProfile', HealthProfileRoutes);
-app.use('/api/medicine', MedicineRoutes)
+app.use('/api/medicine', MedicineRoutes);
+app.use('/api/ongoingMeds', OngoingMedicine);
 
 
 

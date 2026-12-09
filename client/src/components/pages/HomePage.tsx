@@ -3,8 +3,6 @@ import SideBar from "../sideBar";
 import { useOpenSideBar } from "../../../Store";
 import { useGetUsersQuery } from "../../utils/GetUsers";
 
-
-
 export default function HomePage() {
     const isOpen = useOpenSideBar((state) => state.isOpen)
     const setIsOpen = useOpenSideBar((state) => state.setIsOpen)
