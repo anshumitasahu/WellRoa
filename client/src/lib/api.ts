@@ -9,5 +9,12 @@ export const API_ROUTES = {
     },
     GETUSER: {
         GET: `${API_BASE}/user/me`
+    },
+    HEALTHPROFILE: {
+        GET: `${API_BASE}/api/healthProfile/get`,
+        POST: `${API_BASE}/api/healthProfile/create`
+    },
+    MEDICINE: {
+        GET: `${API_BASE}/api/medicine/`
     }
 } 

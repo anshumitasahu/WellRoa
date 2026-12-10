@@ -18,11 +18,27 @@ export interface UserLogin {
 }
 
 export interface User extends BaseEntity {
-    name: string
-    email: string
-    password: string
+    id: string;
+    name: string;
+    email: string;
 }
 
 export interface UserQueryResponse extends Response {
     data: User
+}
+
+export type HealthProfileType = "HUMAN" | "PET"
+
+export interface HealthProfile {
+    name: string;
+    id: string;
+    userId: string;
+    dateOfBirth: Date;
+    type: HealthProfileType;
+    ongoingHealthIssue: string | null;
+    medicalHistory: string | null;
+}
+
+export interface HealthProfileQueryResponse extends Response {
+    data: HealthProfile[]
 }
