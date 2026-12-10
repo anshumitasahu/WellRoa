@@ -58,10 +58,13 @@ export const GetMedicine = async (req: Request, res: Response) => {
             }
         });
 
+        const count = await prisma.medicine.count()
+
         return res.status(200).json({
             success: true,
             message: "Medicine fetched successfully",
-            data: getMedicine
+            data: getMedicine,
+            count: count
         })
     } catch (error) {
         return res.status(500).json({

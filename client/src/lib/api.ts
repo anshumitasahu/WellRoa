@@ -15,6 +15,7 @@ export const API_ROUTES = {
         POST: `${API_BASE}/api/healthProfile/create`
     },
     MEDICINE: {
-        GET: `${API_BASE}/api/medicine/`
+        GET: `${API_BASE}/api/medicine/get`,
+        POST: `${API_BASE}/api/medicine/create`
     }
 } 

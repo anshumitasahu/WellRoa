@@ -42,3 +42,30 @@ export interface HealthProfile {
 export interface HealthProfileQueryResponse extends Response {
     data: HealthProfile[]
 }
+
+export type MedicineUnit = "  TABLETS" | "ML" | "PACKETS" |
+    "BOTTLES"
+
+export interface Medicines {
+    id: string;
+    name: string;
+    genericName: string;
+    dateOfManufacture: Date;
+    dateOfExpiry: Date;
+    usage: string;
+    quantityType: MedicineUnit;
+    initialQuantity: number;
+    remainingQuantity: number;
+    conditionTreated: string | null;
+    createdAt: Date;
+    createdBy: string;
+    updatedAt: Date;
+    updatedBy: string;
+    isActive: boolean;
+    userId: string;
+}
+
+export interface MedicineQueryResponse extends Response {
+    data: Medicines[],
+    count: number
+}
