@@ -5,6 +5,7 @@ import Profile from "./components/pages/Profile"
 import MedicineInventory from "./components/pages/MedicineInventory"
 import HealthProfile from "./components/pages/HealthProfile"
 import TableHealthProfile from "./components/pages/TableHealthProfile"
+import CreateHealthProfile from "./components/pages/CreateHealthPRofileFrom"
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
           <Route path="/medicine-inventory" element={<MedicineInventory />} />
           <Route path="/healthProfile/:id" element={<HealthProfile />} />
           <Route path="/healthProfile" element={<TableHealthProfile />} />
+          <Route path="/createHealthProfile" element={<CreateHealthProfile />} />
         </Routes>
       </BrowserRouter>
     </div>

@@ -33,7 +33,15 @@ export interface HealthProfile {
     name: string;
     id: string;
     userId: string;
-    dateOfBirth: Date;
+    dateOfBirth: string;
+    type: HealthProfileType;
+    ongoingHealthIssue: string | null;
+    medicalHistory: string | null;
+}
+
+export interface HealthProfileQuery {
+    name: string;
+    dateOfBirth: string;
     type: HealthProfileType;
     ongoingHealthIssue: string | null;
     medicalHistory: string | null;

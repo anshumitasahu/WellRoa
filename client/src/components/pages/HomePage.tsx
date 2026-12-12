@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bell, ChevronRight, User } from "lucide-react"
+import { ArrowUpRight, Bell, ChevronRight, Plus, User } from "lucide-react"
 import { useGetUsersQuery } from "../../utils/GetUsers";
 import { useGetHealthProfile } from "../../utils/GetHealthProfile";
 import { useGetMedicinesQuery } from "../../utils/GetMedicines";
@@ -34,11 +34,12 @@ export default function HomePage() {
         return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
     }
     return (
-        <div className="p-4">
+        <div className="p-12">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold">
-                        Welcome {userResponse?.data.name.split(" ")[0]}!
+                    <h1 className="text-3xl font-bold flex gap-4">
+                        Welcome
+                        <span className="font-normal italic text-green-600">{userResponse?.data.name.split(" ")[0]}</span>
                     </h1>
                 </div>
                 <div className="flex gap-2 items-center justify-center">
@@ -46,24 +47,26 @@ export default function HomePage() {
                     <Bell size={30} className="p-1" fill="black" />
                 </div>
             </div>
-            <div className="mt-10">
-                <div className="flex gap-3 w-full items-center justify-between mt-4 h-40">
+            <div className="mt-16">
+                <div className="flex gap-3 w-full items-center justify-between mt-4 h-[150px]">
                     {healthProfileResponse?.data?.slice(0, 4).map(u => {
                         return (
                             <div
                                 key={u.id}
-                                className="flex gap-2 items-center p-2 bg-[#fbfdfb] rounded-md w-full h-full shadow-sm hover:bg-[#edfaed] transition-colors duration-1000 ease-in-out"
+                                className="flex gap-4 items-center p-4 bg-green-100 rounded-lg w-full h-full shadow-sm hover:bg-green-200 transition-all duration-300 ease-in-out hover:shadow-md hover:translate-y-[-10px]"
                                 onClick={() => navigate(`/healthProfile/${u.id}`)}
                             >
-                                <img src="./avatar.jpeg" alt="avatar" className="w-31 h-full rounded-md" />
-                                <div>
-                                    <p className="font-bold">
+                                <div className="aspect-square h-full overflow-hidden rounded-lg">
+                                    <img src="./avatar.jpeg" alt="avatar" className="w-full h-full object-cover" />
+                                </div>
+                                <div className="h-full">
+                                    <p className="font-bold text-lg">
                                         {u.name}
                                     </p>
-                                    <p className="text-sm">
+                                    <p className="text-xs">
                                         {handleTypeCase(u.type)}
                                     </p>
-                                    <p className="text-neutral-500 text-sm">
+                                    <p className="text-neutral-500 text-xs">
                                         {calculateAge(u.dateOfBirth)}
                                     </p>
                                 </div>
@@ -71,15 +74,15 @@ export default function HomePage() {
                         )
                     })}
                     <button
-                        className="p-3 text-neutral-300 hover:text-neutral-900"
+                        className="p-4 h-full bg-gray-100 text-neutral-600 hover:text-green-600 hover:bg-green-200 transition-colors duration-300 rounded-lg"
                         onClick={() => navigate('/healthProfile')}
                     >
-                        <ChevronRight />
+                        <Plus />
                     </button>
                 </div>
-                <div className="flex gap-3 mt-5 h-25">
+                <div className="flex gap-3 mt-8 h-25">
                     <div
-                        className="p-4 bg-[#edf5ed] rounded-md w-[25%] hover:translate-y-1 transition-all duration-500"
+                        className="p-4 bg-[#edf5ed] rounded-lg w-[25%] hover:translate-y-1 transition-all duration-500"
                         onClick={() => navigate("/medicine-inventory")}
                     >
                         <div className="flex gap-3 items-center justify-between">
@@ -89,7 +92,7 @@ export default function HomePage() {
                         <p>Total Medicines: {medicineResponse?.count}</p>
                     </div>
                     <div
-                        className="p-4 bg-[#edf5ed] rounded-md w-[25%] hover:translate-y-1 transition-all duration-500"
+                        className="p-4 bg-[#edf5ed] rounded-lg w-[25%] hover:translate-y-1 transition-all duration-500"
                     >
                         <div className="flex gap-3 items-center justify-between">
                             <p className="text-xl">

@@ -3,7 +3,7 @@ import { prisma } from "../lib/prismaClient"
 
 export const CreateHealthProfile = async (req: Request, res: Response) => {
     try {
-        const { name, dateOfBirth, type } = req.body
+        const { name, dateOfBirth, type, ongoingHealthIssue, medicalHistory } = req.body
         const userId = req.user?.id
 
         if (!userId) {
@@ -19,7 +19,9 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
                 name,
                 userId,
                 dateOfBirth: new Date(req.body.dateOfBirth),
-                type
+                type,
+                ongoingHealthIssue,
+                medicalHistory
             },
             include: {
                 user: true
@@ -65,7 +67,7 @@ export const GetHealthProfile = async (req: Request, res: Response) => {
     } catch (error) {
         console.log("GetHealthProfile:", error)
         return res.status(500).json({
-            success: true,
+            success: false,
             message: "Internal Error: GetHealthProfile",
             data: error
         })
