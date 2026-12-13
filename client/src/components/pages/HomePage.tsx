@@ -48,12 +48,12 @@ export default function HomePage() {
                 </div>
             </div>
             <div className="mt-16">
-                <div className="flex gap-3 w-full items-center justify-between mt-4 h-[150px]">
+                <div className="flex gap-3 w-full items-center justify-between mt-4 h-37.5">
                     {healthProfileResponse?.data?.slice(0, 4).map(u => {
                         return (
                             <div
                                 key={u.id}
-                                className="flex gap-4 items-center p-4 bg-green-100 rounded-lg w-full h-full shadow-sm hover:bg-green-200 transition-all duration-300 ease-in-out hover:shadow-md hover:translate-y-[-10px]"
+                                className="flex gap-4 items-center p-4 bg-green-100 rounded-lg w-full h-full shadow-sm hover:bg-green-200 transition-all duration-300 ease-in-out hover:shadow-md hover:-translate-y-10px"
                                 onClick={() => navigate(`/healthProfile/${u.id}`)}
                             >
                                 <div className="aspect-square h-full overflow-hidden rounded-lg">

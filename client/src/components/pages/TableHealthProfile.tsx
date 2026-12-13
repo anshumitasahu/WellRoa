@@ -28,6 +28,7 @@ export default function TableHealthProfile() {
         getFilteredRowModel: getFilteredRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
     })
+
     return (
         <div className="p-4">
             <div className="flex gap-3 items-center">
