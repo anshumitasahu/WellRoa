@@ -144,7 +144,7 @@ export default function CreateHealthProfile() {
                                     htmlFor="Others"
                                     className="flex items-center gap-1"
                                 >
-                                    <input type="radio" id="Others" name="Gender" value="Others" className="accent-green-400" />
+                                    <input type="radio" id="Others" name="Gender" value="Others" className="accent-green-400" required />
                                     Others
                                 </label>
                             </div>

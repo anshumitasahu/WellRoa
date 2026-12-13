@@ -41,6 +41,9 @@ export default function HealthProfile() {
             <div>
                 {healthProfile.ongoingHealthIssue}
             </div>
+            <div>
+                {healthProfile.dateOfBirth}
+            </div>
         </div>
     )
 }

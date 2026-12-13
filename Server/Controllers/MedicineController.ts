@@ -19,8 +19,8 @@ export const CreateMedicine = async (req: Request, res: Response) => {
             data: {
                 name,
                 genericName,
-                dateOfExpiry,
-                dateOfManufacture,
+                dateOfExpiry: new Date(req.body.dateOfExpiry),
+                dateOfManufacture: new Date(req.body.dateOfManufacture),
                 usage,
                 quantityType,
                 initialQuantity,

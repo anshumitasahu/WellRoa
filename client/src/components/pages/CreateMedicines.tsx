@@ -17,6 +17,8 @@ export default function CreateMedicine() {
     const [remainingQuantity, setRemainingQty] = useState(1);
     const [conditionTreated, setConditionTreated] = useState("");
 
+    const [isNext, setIsNext] = useState(false)
+
     const MedicineUnit: MedicineUnit[] = ["TABLETS", "ML", "PACKETS", "BOTTLES"]
 
     const createMedicine = useMutation({
@@ -63,98 +65,174 @@ export default function CreateMedicine() {
                 <X
                     onClick={() => navigate(-1)}
                 />
-                <h1>
+                <h1 className="text-xl">
                     Create Medicine
                 </h1>
             </div>
             <div>
-                <div>
-                    <p>Name of the medicine</p>
-                    <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                    />
-                </div>
-                <div>
-                    <p>Generic Name</p>
-                    <input
-                        type="text"
-                        value={genericName}
-                        onChange={(e) => setGenericName(e.target.value)}
-                    />
-                </div>
-                <div>
-                    <p>Manufacture Date</p>
-                    <input
-                        type="text"
-                        value={dateOfManufacture}
-                        onChange={(e) => setDateOfManufacture(e.target.value)}
-                    />
-                </div>
-                <div>
-                    <p>Expiry Date</p>
-                    <input
-                        type="text"
-                        value={dateOfExpiry}
-                        onChange={(e) => setDateOfExpiry(e.target.value)}
-                    />
-                </div>
-                <div>
-                    <p>Use Case Of the medicine</p>
-                    <input
-                        type="text"
-                        value={usage}
-                        onChange={(e) => setUsage(e.target.value)}
-                    />
-                </div>
-                <div>
-                    <p>Qunatity Type</p>
-                    <select
-                        name="type"
-                        id="type"
-                        value={quantityType}
-                        onChange={(e) => setQuantityType(e.target.value as MedicineUnit)}
-                    >
-                        {MedicineUnit.map((type) => (
-                            <option
-                                key={type}
-                                value={type}
-                            >
-                                {type}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-                <div>
-                    <p>Innitial Quantity</p>
-                    <input
-                        type="text"
-                        value={initialQuantity}
-                        onChange={(e) => setInitialQty(Number(e.target.value))}
-                    />
-                </div>
-                <div>
-                    <p>Remaining Quanity</p>
-                    <input
-                        type="text"
-                        value={remainingQuantity}
-                        onChange={(e) => setRemainingQty(Number(e.target.value))}
-                    />
-                </div>
-                <div>
-                    <p>Condition Treated</p>
-                    <input
-                        type="text"
-                        value={conditionTreated}
-                        onChange={(e) => setConditionTreated(e.target.value)}
-                    />
-                </div>
+                <div className="flex items-center justify-center mb-10">
+                    <div className="flex flex-col items-center">
+                        <div className="bg-[#32cd32] w-4 h-4 rounded-full" />
+                        <span className="text-sm mt-2">Medicine Details</span>
+                    </div>
 
-                <button onClick={handleCreateMedicine}>
-                    Submit
-                </button>
+                    <div
+                        className="w-32 h-0.5 -mt-6 bg-neutral-300 transition-colors duration-300 ease-in-out"
+                        style={{
+                            backgroundColor: isNext ? "#32cd32" : undefined,
+                        }}
+                    />
+
+                    <div className="flex flex-col items-center">
+                        <div
+                            className="bg-neutral-300 w-4 h-4 rounded-full transition-colors duration-500 ease-in-out"
+                            style={{
+                                backgroundColor: isNext ? "#32cd32" : undefined,
+                            }}
+                        />
+                        <span className="text-sm mt-2">Additional Details</span>
+                    </div>
+                </div>
             </div>
+            <div
+                className="border border-neutral-300 rounded-xl p-6 mt-3 w-200"
+                style={{
+                    display: isNext ? "none" : "block"
+                }}
+            >
+                <div className="mb-4 border-b border-neutral-300 pb-3">
+                    <h1 className="text-xl">
+                        Medicine Details
+                    </h1>
+                    <span className="text-xs text-neutral-500">Add medicine Details</span>
+                </div>
+                <div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Name</p>
+                        <input
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            placeholder="e.g. Dolo 65"
+                            type="text"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Generic Name</p>
+                        <input
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            type="text"
+                            placeholder="e.g. Paracetamol (Acetaminophen)"
+                            value={genericName}
+                            onChange={(e) => setGenericName(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Manufacture Date</p>
+                        <input
+                            type="Date"
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm"
+                            value={dateOfManufacture}
+                            onChange={(e) => setDateOfManufacture(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500">Expiry Date</p>
+                        <input
+                            type="date"
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm"
+                            value={dateOfExpiry}
+                            onChange={(e) => setDateOfExpiry(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1"> Use Case Of the medicine</p>
+                        <textarea
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm"
+                            value={usage}
+                            onChange={(e) => setUsage(e.target.value)}
+                        />
+                    </div>
+                </div>
+                <div className="mt-6 border-t border-neutral-300 flex justify-end"
+                >
+                    <button
+                        onClick={() => setIsNext(true)}
+                        className="px-4 py-2 bg-[#9BE5AA] mt-4 rounded-md enabled:cursor-pointer text-black text-shadow-sm text-shadow-white font-bold shadow-sm enabled:hover:translate-y-0.5 transition-all duration-500 ease-in-out enabled:hover:bg-[#32cd32]/60 disabled:bg-[#9be5aa]/50 disabled:cursor-no-drop"
+                    >
+                        Next
+                    </button>
+                </div>
+            </div>
+            {isNext && (
+                <div
+                    className="border border-neutral-300 rounded-lg p-6 mt-3 w-200"
+                >
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Qunatity Type</p>
+                        <select
+                            name="type"
+                            id="type"
+                            className="border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm w-60"
+                            value={quantityType}
+                            onChange={(e) => setQuantityType(e.target.value as MedicineUnit)}
+                        >
+                            {MedicineUnit.map((type) => (
+                                <option
+                                    key={type}
+                                    value={type}
+                                >
+                                    {type}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Initial Quantity</p>
+                        <input
+                            type="text"
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            value={initialQuantity}
+                            onChange={(e) => setInitialQty(Number(e.target.value))}
+                        />
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Remaining Quanity</p>
+                        <input
+                            type="text"
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            value={remainingQuantity}
+                            onChange={(e) => setRemainingQty(Number(e.target.value))}
+                        />
+                    </div>
+                    <div className="mb-2">
+                        <p className="text-xs text-neutral-500 mb-1">Condition Treated</p>
+                        <input
+                            type="text"
+                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            value={conditionTreated}
+                            onChange={(e) => setConditionTreated(e.target.value)}
+                        />
+                    </div>
+                    <div className="mt-6 border-t border-neutral-300 flex justify-end gap-3">
+                        <button
+                            onClick={() => setIsNext(false)}
+                            className="px-4 py-2 bg-neutral-200 mt-4 rounded-md cursor-pointer text-black text-shadow-sm text-shadow-white font-bold shadow-sm hover:translate-y-0.5 transition-all duration-500 ease-in-out hover:bg-neutral-300"
+                        >
+                            Prev
+                        </button>
+                        <button
+                            onClick={handleCreateMedicine}
+                            className="px-4 py-2 bg-[#9BE5AA] mt-4 rounded-md cursor-pointer text-black text-shadow-sm text-shadow-white font-bold shadow-sm hover:translate-y-0.5 transition-all duration-500 ease-in-out hover:bg-[#32cd32]/60"
+                        >
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
