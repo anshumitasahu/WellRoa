@@ -23,6 +23,13 @@ export default function CreateHealthProfile() {
         },
         onSuccess: () => {
             alert("Members Created Successfully");
+
+            setName("");
+            setDateOfBirth("");
+            setMedicalHistory("");
+            setOngoingHealthIssue("");
+
+            setIsNext(false)
         }
     })
 
@@ -38,13 +45,6 @@ export default function CreateHealthProfile() {
             ongoingHealthIssue,
             medicalHistory,
         })
-
-        setName("");
-        setDateOfBirth("");
-        setMedicalHistory("");
-        setOngoingHealthIssue("");
-
-        setIsNext(false)
     }
 
     const isNotValid = !name || !type || !dateOfBirth;
@@ -152,7 +152,7 @@ export default function CreateHealthProfile() {
                         <div className="mb-2">
                             <p className="text-xs text-neutral-500 mb-1"> Account Type</p>
                             <select
-                                className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm w-60"
+                                className="border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm w-60"
                                 name="type"
                                 id="type"
                                 value={type}

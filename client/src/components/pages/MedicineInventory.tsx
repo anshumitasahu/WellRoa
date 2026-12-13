@@ -56,7 +56,7 @@ export default function MedicineInventory() {
                 />
                 <button
                     className="flex items-center bg-[#d7ecd9] p-2 rounded-md gap-2"
-                    onClick={() => "/createMed"}
+                    onClick={() => navigate("/createMed")}
                 >
                     <Plus size={16} />
                     <p className="text-sm">Add Medicines</p>

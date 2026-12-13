@@ -81,7 +81,7 @@ export default function TableHealthProfile() {
                             <tr
                                 key={row.id}
                                 className="text-sm hover:bg-[#f2f8ed]"
-                                onClick={() => navigate('/healthProfile/id')}
+                                onClick={() => navigate(`/healthProfile/${row.original.id}`)}
                             >
                                 {row.getVisibleCells().map(cell => (
                                     <td

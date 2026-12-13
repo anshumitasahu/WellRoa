@@ -73,3 +73,40 @@ export const GetHealthProfile = async (req: Request, res: Response) => {
         })
     }
 }
+
+export const GetHealthProfileById = async (req: Request, res: Response) => {
+    try {
+        const id = req.params.id;
+        const userId = req.user?.id;
+
+        if (typeof id !== "string") {
+            return res.status(400).json({ message: "Invalid HealthProfile ID" });
+        }
+        if (!userId) {
+            return res.status(400).json({
+                success: false,
+                message: "UserId not found"
+            })
+        }
+
+        const getHealthProfileById = await prisma.healthProfile.findFirst({
+            where: {
+                id: id,
+                userId: userId
+            }
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Health Profiles fetched successfully",
+            data: getHealthProfileById
+        })
+    } catch (error) {
+        console.log("GetHealthProfileByID:", error)
+        return res.status(500).json({
+            success: false,
+            message: "Internal Error: GetHealthProfileById",
+            data: error
+        })
+    }
+}

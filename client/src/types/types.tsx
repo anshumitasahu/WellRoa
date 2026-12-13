@@ -51,7 +51,12 @@ export interface HealthProfileQueryResponse extends Response {
     data: HealthProfile[]
 }
 
-export type MedicineUnit = "  TABLETS" | "ML" | "PACKETS" |
+
+export interface HealthProfileByIdQueryResponse extends Response {
+    data: HealthProfile
+}
+
+export type MedicineUnit = "TABLETS" | "ML" | "PACKETS" |
     "BOTTLES"
 
 export interface Medicines {
@@ -71,6 +76,18 @@ export interface Medicines {
     updatedBy: string;
     isActive: boolean;
     userId: string;
+}
+
+export interface MedicineQuery {
+    name: string;
+    genericName: string;
+    dateOfManufacture: string;
+    dateOfExpiry: string;
+    usage: string;
+    quantityType: MedicineUnit;
+    initialQuantity: number;
+    remainingQuantity: number;
+    conditionTreated: string | null;
 }
 
 export interface MedicineQueryResponse extends Response {
