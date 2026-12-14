@@ -56,6 +56,9 @@ export const GetHealthProfile = async (req: Request, res: Response) => {
         const getHealthProfile = await prisma.healthProfile.findMany({
             where: {
                 userId: userId
+            },
+            include: {
+                ongoingMedicines: true
             }
         });
 
@@ -93,6 +96,9 @@ export const GetHealthProfileById = async (req: Request, res: Response) => {
             where: {
                 id: id,
                 userId: userId
+            },
+            include: {
+                ongoingMedicines: true
             }
         });
 
@@ -106,6 +112,57 @@ export const GetHealthProfileById = async (req: Request, res: Response) => {
         return res.status(500).json({
             success: false,
             message: "Internal Error: GetHealthProfileById",
+            data: error
+        })
+    }
+}
+
+export const UpdateHealthProfile = async (req: Request, res: Response) => {
+    try {
+        const userId = req.user?.id;
+        const id = req.params.id;
+
+        const { name, dateOfBirth, ongoingHealthIssue, medicalHistory, ongoingMedicines } = req.body
+
+        if (!id) {
+            return res.status(401).json({
+                message: "Health Profile not found"
+            })
+        }
+
+        if (typeof id !== "string") {
+            return res.status(400).json({
+                message: "Invalid HealthProfile ID"
+            });
+        }
+
+        const updateHealthProfile = await prisma.healthProfile.update({
+            where: {
+                id,
+                userId
+            },
+            data: {
+                name,
+                dateOfBirth: new Date(req.body.dateOfBirth),
+                ongoingHealthIssue,
+                medicalHistory
+            },
+            include: {
+                ongoingMedicines: true
+            }
+        })
+
+        return res.status(201).json({
+            status: true,
+            message: "Updated Health Profile successfully",
+            data: updateHealthProfile
+        })
+
+    } catch (error) {
+        console.log("UpdateHealthProfile:", error)
+        return res.status(500).json({
+            status: false,
+            message: "Internal Error: UpdateHealthProfile",
             data: error
         })
     }

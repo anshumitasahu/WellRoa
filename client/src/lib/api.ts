@@ -13,7 +13,8 @@ export const API_ROUTES = {
     HEALTHPROFILE: {
         GET: `${API_BASE}/api/healthProfile/get`,
         POST: `${API_BASE}/api/healthProfile/create`,
-        GETBYID: (id: string) => `${API_BASE}/api/healthProfile/get/${id}`
+        GETBYID: (id: string) => `${API_BASE}/api/healthProfile/get/${id}`,
+        UPDATE: (id: string) => `${API_BASE}/api/healthProfile/update/${id}`
     },
     MEDICINE: {
         GET: `${API_BASE}/api/medicine/get`,
