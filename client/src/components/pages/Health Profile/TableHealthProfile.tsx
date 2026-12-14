@@ -1,7 +1,7 @@
 import { ArrowLeft, Plus } from "lucide-react";
-import { useGetHealthProfile } from "../../utils/GetHealthProfile";
+import { useGetHealthProfile } from "../../../utils/GetHealthProfile";
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
-import { columns } from "../../lib/table/HealthProfileTable";
+import { columns } from "../../../lib/table/HealthProfileTable";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 

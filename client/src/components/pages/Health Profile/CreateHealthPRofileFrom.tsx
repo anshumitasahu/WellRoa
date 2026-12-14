@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { X } from "lucide-react";
-import type { HealthProfileQuery, HealthProfileType } from "../../types/types";
+import type { HealthProfileQuery, HealthProfileType } from "../../../types/types";
 import axios from "axios";
-import { API_ROUTES } from "../../lib/api";
+import { API_ROUTES } from "../../../lib/api";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 

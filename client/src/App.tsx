@@ -3,9 +3,9 @@ import Login from "./components/auth/LoginPage"
 import HomePage from "./components/pages/HomePage"
 import Profile from "./components/pages/Profile"
 import MedicineInventory from "./components/pages/MedicineInventory"
-import HealthProfile from "./components/pages/HealthProfile"
-import TableHealthProfile from "./components/pages/TableHealthProfile"
-import CreateHealthProfile from "./components/pages/CreateHealthPRofileFrom"
+import HealthProfile from "./components/pages/Health Profile/HealthProfile"
+import TableHealthProfile from "./components/pages/Health Profile/TableHealthProfile"
+import CreateHealthProfile from "./components/pages/Health Profile/CreateHealthPRofileFrom"
 import CreateMedicine from "./components/pages/CreateMedicines"
 
 function App() {
