@@ -55,6 +55,13 @@ export const GetMedicine = async (req: Request, res: Response) => {
         const getMedicine = await prisma.medicine.findMany({
             where: {
                 userId
+            },
+            include: {
+                ongoingMedicines: {
+                    include: {
+                        healthProfile: true
+                    }
+                }
             }
         });
 

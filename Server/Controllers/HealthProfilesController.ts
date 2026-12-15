@@ -98,7 +98,11 @@ export const GetHealthProfileById = async (req: Request, res: Response) => {
                 userId: userId
             },
             include: {
-                ongoingMedicines: true
+                ongoingMedicines: {
+                    include: {
+                        medicine: true
+                    }
+                }
             }
         });
 

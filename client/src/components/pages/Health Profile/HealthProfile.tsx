@@ -170,14 +170,29 @@ export default function HealthProfile() {
                             name="" id=""
                             className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs w-full"
                         >
-                            {healthProfile.ongoingHealthIssue}
+                            {healthProfile?.ongoingMedicines?.length ? (
+                                healthProfile.ongoingMedicines.map((med) => (
+                                    <div key={med.id}>
+                                        {med.medicine.name}
+                                    </div>
+                                ))
+                            ) : (
+                                "No Ongoing Medicines"
+                            )}
                         </textarea>
                     ) : (
-                        <div
-                            className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs"
-                        >
-                            {healthProfile.ongoingHealthIssue ? healthProfile.ongoingHealthIssue : "No Ongoing Health Issue"}
+                        <div className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs">
+                            {healthProfile?.ongoingMedicines?.length ? (
+                                healthProfile.ongoingMedicines.map((med) => (
+                                    <div key={med.id}>
+                                        {med.medicine.name}
+                                    </div>
+                                ))
+                            ) : (
+                                "No Ongoing Medicines"
+                            )}
                         </div>
+
                     )}
                 </div>
             </div>

@@ -32,28 +32,27 @@ export const CreateOngoingMedicine = async (req: Request, res: Response) => {
 
 export const GetOngoingMedicine = async (req: Request, res: Response) => {
     try {
-        const { healthProfileId } = req.body;
         const userId = req.user?.id;
 
-        const medicine = await prisma.medicine.findFirst({
+
+        const ongoingMedicine = await prisma.ongoingMedicine.findMany({
             where: {
-                id: healthProfileId,
-                userId
+                medicine: {
+                    is: {
+                        userId: userId
+                    }
+                }
+            },
+            include: {
+                medicine: true,
+                healthProfile: true
             }
         })
-
-        const healthProfile = healthProfileId ? await prisma.healthProfile.findFirst({
-            where: {
-                id: healthProfileId,
-                userId
-            }
-        }) : null;
 
         return res.status(200).json({
             success: true,
             message: "Ongoing Medicines fetched successfully",
-            data: healthProfile,
-            data2: medicine
+            data: ongoingMedicine
         })
 
     } catch (error) {
@@ -61,6 +60,53 @@ export const GetOngoingMedicine = async (req: Request, res: Response) => {
         return res.status(500).json({
             success: false,
             message: "OngoingMedicine cant be fetched: Internal Error",
+            data: error
+        })
+    }
+}
+
+export const GetOngoingMedicinesById = async (req: Request, res: Response) => {
+    try {
+        const id = req.params.id;
+        const userId = req.user?.id;
+
+        if (typeof id !== "string") {
+            return res.status(400).json({ message: "Invalid HealthProfile ID" });
+        }
+        if (!userId) {
+            return res.status(400).json({
+                success: false,
+                message: "UserId not found"
+            })
+        }
+
+        const getOngoingMedicinesById = await prisma.ongoingMedicine.findMany({
+            where: {
+                healthProfile: {
+                    is: {
+                        id,
+                        userId
+                    }
+                }
+            },
+            include: {
+                medicine: true,
+                healthProfile: true
+            }
+        })
+
+
+        return res.status(200).json({
+            success: true,
+            message: "Ongoing Medicines by id fetched successfully",
+            data: getOngoingMedicinesById
+        })
+
+    } catch (error) {
+        console.log("getOngoingMedicinesById: ", error)
+        return res.status(500).json({
+            success: false,
+            message: "OngoingMedicineById cant be fetched: Internal Error",
             data: error
         })
     }
