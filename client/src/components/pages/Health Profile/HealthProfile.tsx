@@ -146,7 +146,7 @@ export default function HealthProfile() {
                                     </div>
                                 </div>
                                 <input
-                                    // type="date"
+                                    type="date"
                                     value={dateOfBirth ? dateOfBirth.toString().split("T")[0] : ""}
                                     onChange={(e) => setDateOfBirth(e.target.value)}
                                 />

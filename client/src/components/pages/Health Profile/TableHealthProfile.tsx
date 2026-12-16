@@ -1,8 +1,8 @@
-import { ArrowLeft, EllipsisVertical, List, Plus, Trash } from "lucide-react";
+import { ArrowLeft, Eye, Plus, Trash } from "lucide-react";
 import { useGetHealthProfile } from "../../../utils/GetHealthProfile";
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { columns } from "../../../lib/table/HealthProfileTable";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
@@ -123,7 +123,7 @@ export default function TableHealthProfile() {
                                     className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-black"
                                     onClick={() => navigate(`/healthProfile/${row.original.id}`)}
                                 >
-                                    <EllipsisVertical size={16} />
+                                    <Eye size={16} />
                                 </td>
                                 <td
                                     className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-red-500"

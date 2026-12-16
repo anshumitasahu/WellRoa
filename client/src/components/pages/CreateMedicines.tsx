@@ -60,8 +60,8 @@ export default function CreateMedicine() {
 
     const navigate = useNavigate();
     return (
-        <div className="p-4 flex flex-col items-center">
-            <div className="flex gap-2 items-center border-b border-neutral-300 mb-8 pb-8 w-full">
+        <div className="flex flex-col items-center bg-[#fffffe] h-screen overflow-hidden">
+            <div className="flex gap-2 items-center border-b border-neutral-300 mb-8 pb-8  p-4 w-full bg-white">
                 <X
                     onClick={() => navigate(-1)}
                 />
@@ -95,7 +95,7 @@ export default function CreateMedicine() {
                 </div>
             </div>
             <div
-                className="border border-neutral-300 rounded-xl p-6 mt-3 w-200"
+                className="bg-white rounded-xl p-6 mt-3 w-200 shadow-sm"
                 style={{
                     display: isNext ? "none" : "block"
                 }}
@@ -110,7 +110,7 @@ export default function CreateMedicine() {
                     <div className="mb-2">
                         <p className="text-xs text-neutral-500 mb-1">Name</p>
                         <input
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             placeholder="e.g. Dolo 65"
                             type="text"
                             value={name}
@@ -120,7 +120,7 @@ export default function CreateMedicine() {
                     <div className="mb-2">
                         <p className="text-xs text-neutral-500 mb-1">Generic Name</p>
                         <input
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             type="text"
                             placeholder="e.g. Paracetamol (Acetaminophen)"
                             value={genericName}
@@ -129,10 +129,10 @@ export default function CreateMedicine() {
                         />
                     </div>
                     <div className="mb-2">
-                        <p className="text-xs text-neutral-500 mb-1">Manufacture Date</p>
+                        <p className="text-xs text-neutral-500 mb-1">Manufacturing Date</p>
                         <input
                             type="Date"
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={dateOfManufacture}
                             onChange={(e) => setDateOfManufacture(e.target.value)}
                             required
@@ -142,7 +142,7 @@ export default function CreateMedicine() {
                         <p className="text-xs text-neutral-500">Expiry Date</p>
                         <input
                             type="date"
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={dateOfExpiry}
                             onChange={(e) => setDateOfExpiry(e.target.value)}
                             required
@@ -151,7 +151,7 @@ export default function CreateMedicine() {
                     <div className="mb-2">
                         <p className="text-xs text-neutral-500 mb-1"> Use Case Of the medicine</p>
                         <textarea
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={usage}
                             onChange={(e) => setUsage(e.target.value)}
                         />
@@ -169,14 +169,14 @@ export default function CreateMedicine() {
             </div>
             {isNext && (
                 <div
-                    className="border border-neutral-300 rounded-lg p-6 mt-3 w-200"
+                    className="rounded-lg p-6 mt-3 w-200 bg-white shadow-sm"
                 >
                     <div className="mb-2">
                         <p className="text-xs text-neutral-500 mb-1">Qunatity Type</p>
                         <select
                             name="type"
                             id="type"
-                            className="border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5 text-sm w-60"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={quantityType}
                             onChange={(e) => setQuantityType(e.target.value as MedicineUnit)}
                         >
@@ -194,7 +194,7 @@ export default function CreateMedicine() {
                         <p className="text-xs text-neutral-500 mb-1">Initial Quantity</p>
                         <input
                             type="text"
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={initialQuantity}
                             onChange={(e) => setInitialQty(Number(e.target.value))}
                         />
@@ -203,16 +203,15 @@ export default function CreateMedicine() {
                         <p className="text-xs text-neutral-500 mb-1">Remaining Quanity</p>
                         <input
                             type="text"
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={remainingQuantity}
                             onChange={(e) => setRemainingQty(Number(e.target.value))}
                         />
                     </div>
                     <div className="mb-2">
                         <p className="text-xs text-neutral-500 mb-1">Condition Treated</p>
-                        <input
-                            type="text"
-                            className="outline-0 border border-neutral-700/60 focus:border-neutral-700 rounded-md px-3 py-1.5"
+                        <textarea
+                            className="outline-none border border-neutral-300 focus:border-[#38533D] focus:ring-4 focus:ring-[#38533D]/10 rounded-md px-3 py-1.5 min-w-80 transition-all duration-200 ease-in-out"
                             value={conditionTreated}
                             onChange={(e) => setConditionTreated(e.target.value)}
                         />
