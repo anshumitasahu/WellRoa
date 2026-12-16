@@ -1,10 +1,10 @@
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import axios from "axios"
-import type { HealthProfileByIdQueryResponse } from "../../../types/types"
+import type { HealthProfileByIdQueryResponse, HealthProfileQuery, HealthProfileType } from "../../../types/types"
 import { API_ROUTES } from "../../../lib/api"
 import { useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, Pen } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 export const useGetHealthProfileById = (id: string) => {
     return useQuery({
@@ -23,11 +23,6 @@ export const useGetHealthProfileById = (id: string) => {
 export default function HealthProfile() {
     const { id } = useParams();
     const { data: healthProfileByidResponse, isLoading, isError } = useGetHealthProfileById(id!);
-    const [isEditingHealthIssue, setIsEditingHealthIssue] = useState(false);
-    const [isEditingMedHistory, setIsEditingMedHistory] = useState(false);
-    const [isEditingSymptom, setIsEditingSymptom] = useState(false);
-    const [isEditingOngoingMed, setIsEditingOngoingMeds] = useState(false);
-
     const healthProfile = healthProfileByidResponse?.data;
 
     const calculateAge = (dateOfBirth?: string | Date | null) => {
@@ -48,7 +43,58 @@ export default function HealthProfile() {
         return `${age} years`;
     }
 
+    const queryClient = useQueryClient();
+
+    const [ongoingHealthIssue, setOngoingHealthIssue] = useState(healthProfile?.ongoingHealthIssue ?? null);
+    const [medicalHistory, setMedicalHistory] = useState(healthProfile?.medicalHistory ?? "");
+    // const [ongoingMedicines, setOngoingMedicines] = useState<string[]>([]);
+    const [name, setName] = useState(healthProfile?.name ?? "")
+    const [dateOfBirth, setDateOfBirth] = useState(healthProfile?.dateOfBirth ?? String(healthProfile?.dateOfBirth));
+    const [type, setType] = useState<HealthProfileType>(healthProfile?.type ?? "PET");
+    const [isEditing, setIsEditing] = useState(false);
+
+    useEffect(() => {
+        if (healthProfile) {
+            setName(healthProfile.name)
+            setDateOfBirth(healthProfile.dateOfBirth)
+            setType(healthProfile.type)
+            setOngoingHealthIssue(healthProfile.ongoingHealthIssue)
+        }
+    }, [healthProfile]);
+
     const navigate = useNavigate();
+
+    const updateDetails = useMutation({
+        mutationFn: async (data: HealthProfileQuery) => {
+            if (!id) return;
+            const res = await axios.patch<Response>(API_ROUTES.HEALTHPROFILE.UPDATE(id), data, {
+                withCredentials: true
+            });
+            return res.data;
+        },
+        onSuccess: () => {
+            alert("Details Updated Successfully");
+
+            queryClient.invalidateQueries({
+                queryKey: ["get-healthProfile", id]
+            });
+
+            setIsEditing(false);
+        }
+    })
+
+    const handleUpdateDetails = () => {
+        updateDetails.mutate({
+            name,
+            dateOfBirth,
+            type,
+            ongoingHealthIssue,
+            medicalHistory
+        })
+    }
+
+    const healthProfileTypes: HealthProfileType[] = ["HUMAN", "PET"];
+
 
     if (isLoading) {
         return <p>Loadong...</p>
@@ -69,42 +115,144 @@ export default function HealthProfile() {
                         <div className=" w-20">
                             <img src="/Avatar1.jpeg" alt="" className="border-3 border-white shadow-green-600 shadow-md rounded-full" />
                         </div>
-                        <div>
-                            <p className="text-2xl font-semibold">
-                                {healthProfile.name}
-                            </p>
-                            <p>
-                                {calculateAge(healthProfile.dateOfBirth)}
-                            </p>
-                        </div>
-                    </div>
-                    <div className="border rounded-2xl px-2 py-1 text-sm text-green-600 font-bold bg-[#F5F8F3]">
-                        {healthProfile.type}
-                    </div>
-                </div>
-            </div>
-            <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3]">
-                <div>
-                    <div className="flex justify-between items-center">
-                        <p className="text-lg font-bold">Ongoing Health Issue</p>
-                        {isEditingHealthIssue ? (
-                            <div
-                                className="bg-green-600 px-2 py-1 rounded-lg text-white font-semibold text-sm"
-                                onClick={() => setIsEditingHealthIssue(false)}
-                            >
-                                Save
+                        {isEditing ? (
+                            <div>
+                                <div className="flex gap-3 items-center">
+                                    <input
+                                        className="text-2xl font-semibold w-38 "
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                    />
+                                    <div>
+                                    </div>
+                                    <div className="flex items-center gap-5">
+                                        <button
+                                            onClick={() => {
+                                                handleUpdateDetails()
+                                                setIsEditing(false)
+                                            }}
+                                            className="bg-green-600 px-2 py-0.5 text-sm font-bold rounded-md text-white"
+                                        >
+                                            Save
+                                        </button>
+                                        <button
+                                            onClick={() => {
+                                                setIsEditing(false)
+                                            }}
+                                            className="bg-red-600 px-2 py-0.5 text-sm font-bold rounded-md text-white"
+                                        >
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                                <input
+                                    // type="date"
+                                    value={dateOfBirth ? dateOfBirth.toString().split("T")[0] : ""}
+                                    onChange={(e) => setDateOfBirth(e.target.value)}
+                                />
                             </div>
                         ) : (
-                            <Pen
-                                size={16}
-                                onClick={() => setIsEditingHealthIssue(true)}
-                            />
+                            <div>
+                                <div className="flex gap-3 items-center">
+                                    <p
+                                        className="text-2xl font-semibold"
+                                    >
+                                        {healthProfile.name}
+                                    </p>
+                                    <div>
+                                    </div>
+                                    <Pen size={16} onClick={() => {
+                                        setIsEditing(true)
+                                    }
+                                    } />
+                                </div>
+                                <p>
+                                    {calculateAge(healthProfile.dateOfBirth)}
+                                </p>
+                            </div>
                         )}
                     </div>
-                    {isEditingHealthIssue ? (
+                    {isEditing ? (
+                        <div>
+                            <select
+                                className="border rounded-2xl px-2 py-1 text-sm text-green-600 font-bold bg-[#F5F8F3]"
+                                name="type"
+                                id="type"
+                                value={type}
+                                onChange={(e) => setType(e.target.value as HealthProfileType)}
+                            >
+                                {healthProfileTypes.map((type) => (
+                                    <option value={type}>{type}</option>
+                                ))}
+                            </select>
+                        </div>
+                    ) : (
+                        <div
+                            className="border rounded-2xl px-2 py-1 text-sm text-green-600 font-bold bg-[#F5F8F3]"
+                        >
+                            {healthProfile.type}
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* <div>
+                <div className="flex justify-between items-center">
+                    <p className="text-lg font-bold">Ongoing Medicine</p>
+                    {isEditingOngoingMed ? (
+                        <div
+                            className="bg-green-600 px-2 py-1 rounded-lg text-white font-semibold text-sm"
+                            onClick={() => setIsEditingOngoingMeds(false)}
+                        >
+                            Save
+                        </div>
+                    ) : (
+                        <Pen
+                            size={16}
+                            onClick={() => setIsEditingOngoingMeds(true)}
+                        />
+                    )}
+                </div>
+                {isEditingOngoingMed ? (
+                    <select
+                        name="" id=""
+                        className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs w-full"
+                        value={ongoingMedicines}
+                        onChange={(e) => setOngoingMedicines(e.target.value)}
+                    >
+                        {healthProfile?.ongoingMedicines?.length ? (
+                            healthProfile.ongoingMedicines.map((med) => (
+                                <option key={med.id} value={med.medicine.name}>
+                                    {med.medicine.name}
+                                </option>
+                            ))
+                        ) : (
+                            <option value="">Select</option>
+                        )}
+                    </select>
+                ) : (
+                    <div className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs">
+                        {healthProfile?.ongoingMedicines?.length ? (
+                            healthProfile.ongoingMedicines.map((med) => (
+                                <div key={med.id}>
+                                    {med.medicine.name}
+                                </div>
+                            ))
+                        ) : (
+                            "No Ongoing Medicines"
+                        )}
+                    </div>
+                )}
+            </div> */}
+            <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3]">
+                <div>
+                    <p className="text-lg font-bold">Ongoing Health Issue</p>
+                    {isEditing ? (
                         <textarea
                             name="" id=""
-                            className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs w-full"
+                            className="border border-neutral-100 p-4 rounded-xl my-3  bg-white shadow-xs w-full"
+                            value={ongoingHealthIssue ?? ""}
+                            onChange={(e) => setOngoingHealthIssue(e.target.value)}
                         >
                             {healthProfile.ongoingHealthIssue}
                         </textarea>
@@ -117,26 +265,13 @@ export default function HealthProfile() {
                     )}
                 </div>
                 <div>
-                    <div className="flex justify-between items-center">
-                        <p className="text-lg font-bold">Medical History</p>
-                        {isEditingOngoingMed ? (
-                            <div
-                                className="bg-green-600 px-2 py-1 rounded-lg text-white font-semibold text-sm"
-                                onClick={() => setIsEditingOngoingMeds(false)}
-                            >
-                                Save
-                            </div>
-                        ) : (
-                            <Pen
-                                size={16}
-                                onClick={() => setIsEditingOngoingMeds(true)}
-                            />
-                        )}
-                    </div>
-                    {isEditingOngoingMed ? (
+                    <p className="text-lg font-bold">Medical History</p>
+                    {isEditing ? (
                         <textarea
                             name="" id=""
                             className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs w-full"
+                            value={medicalHistory ?? ""}
+                            onChange={(e) => setMedicalHistory(e.target.value)}
                         >
                             {healthProfile.medicalHistory}
                         </textarea>
@@ -148,75 +283,13 @@ export default function HealthProfile() {
                         </div>
                     )}
                 </div>
-                <div>
-                    <div className="flex justify-between items-center">
-                        <p className="text-lg font-bold">Ongoing Medicine</p>
-                        {isEditingMedHistory ? (
-                            <div
-                                className="bg-green-600 px-2 py-1 rounded-lg text-white font-semibold text-sm"
-                                onClick={() => setIsEditingMedHistory(false)}
-                            >
-                                Save
-                            </div>
-                        ) : (
-                            <Pen
-                                size={16}
-                                onClick={() => setIsEditingMedHistory(true)}
-                            />
-                        )}
-                    </div>
-                    {isEditingMedHistory ? (
-                        <textarea
-                            name="" id=""
-                            className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs w-full"
-                        >
-                            {healthProfile?.ongoingMedicines?.length ? (
-                                healthProfile.ongoingMedicines.map((med) => (
-                                    <div key={med.id}>
-                                        {med.medicine.name}
-                                    </div>
-                                ))
-                            ) : (
-                                "No Ongoing Medicines"
-                            )}
-                        </textarea>
-                    ) : (
-                        <div className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs">
-                            {healthProfile?.ongoingMedicines?.length ? (
-                                healthProfile.ongoingMedicines.map((med) => (
-                                    <div key={med.id}>
-                                        {med.medicine.name}
-                                    </div>
-                                ))
-                            ) : (
-                                "No Ongoing Medicines"
-                            )}
-                        </div>
-
-                    )}
-                </div>
             </div>
             <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3]">
-                <div className="flex justify-between items-center">
-                    <p className="text-lg font-bold">Observed Symptoms</p>
-                    {isEditingSymptom ? (
-                        <div
-                            className="bg-green-600 px-2 py-1 rounded-lg text-white font-semibold text-sm"
-                            onClick={() => setIsEditingSymptom(false)}
-                        >
-                            Save
-                        </div>
-                    ) : (
-                        <Pen
-                            size={16}
-                            onClick={() => setIsEditingSymptom(true)}
-                        />
-                    )}
-                </div>
-                {isEditingSymptom ? (
+                <p className="text-lg font-bold">Observed Symptoms</p>
+                {isEditing ? (
                     <textarea
                         name="" id=""
-                        className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs w-full"
+                        className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs w-full"
                     >
                         {healthProfile.medicalHistory}
                     </textarea>
@@ -230,6 +303,6 @@ export default function HealthProfile() {
             </div>
             <div>
             </div>
-        </div>
+        </div >
     )
 }

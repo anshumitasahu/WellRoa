@@ -52,7 +52,6 @@ export interface HealthProfileQueryResponse extends Response {
     data: HealthProfile[]
 }
 
-
 export interface HealthProfileByIdQueryResponse extends Response {
     data: HealthProfile
 }
