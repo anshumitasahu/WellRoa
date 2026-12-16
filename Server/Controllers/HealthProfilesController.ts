@@ -171,3 +171,47 @@ export const UpdateHealthProfile = async (req: Request, res: Response) => {
         })
     }
 }
+
+export const DeleteHealthProfile = async (req: Request, res: Response) => {
+    try {
+        const id = req.params?.id;
+        const userId = req.user?.id;
+
+        if (!id) {
+            return res.status(401).json({
+                message: "Health Profile not found"
+            })
+        }
+
+        if (typeof id !== "string") {
+            return res.status(400).json({
+                message: "Invalid HealthProfile ID"
+            });
+        }
+
+        const deleteHealthProfile = await prisma.healthProfile.delete({
+            where: {
+                id,
+                userId
+            },
+            select: {
+                id: true,
+                userId: true
+            }
+        })
+
+        return res.status(200).json({
+            success: true,
+            message: "successfully deleted health profile",
+            data: null
+        })
+
+    } catch (error) {
+        console.log("DeleteHealthProfile: ", error)
+        return res.status(500).json({
+            success: false,
+            message: "Internal Error: DeleteHealthProfile",
+            data: null
+        })
+    }
+}

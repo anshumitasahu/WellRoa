@@ -100,7 +100,6 @@ export default function MedicineInventory() {
                                 ))}
                                 <td
                                     className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-black"
-                                    onClick={() => navigate(`/healthProfile/${row.original.id}`)}
                                 >
                                     <EllipsisVertical size={16} />
                                 </td>

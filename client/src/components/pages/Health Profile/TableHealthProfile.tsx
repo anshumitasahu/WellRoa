@@ -2,14 +2,19 @@ import { ArrowLeft, EllipsisVertical, List, Plus, Trash } from "lucide-react";
 import { useGetHealthProfile } from "../../../utils/GetHealthProfile";
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { columns } from "../../../lib/table/HealthProfileTable";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
+import { API_ROUTES } from "../../../lib/api";
 
 export default function TableHealthProfile() {
     const [globalFilter, setGlobalFilter] = useState("");
     const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 })
 
     const navigate = useNavigate();
+
+    const queryClient = useQueryClient();
 
     const { data: HealthProfileResponse } = useGetHealthProfile();
 
@@ -28,6 +33,28 @@ export default function TableHealthProfile() {
         getFilteredRowModel: getFilteredRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
     })
+
+    const deleteHealthProfile = useMutation({
+        mutationFn: async (profileId: string) => {
+            if (!profileId) return;
+            await axios.delete(API_ROUTES.HEALTHPROFILE.DELETE(profileId), {
+                withCredentials: true
+            })
+            return
+        },
+        onSuccess: () => {
+            alert("Details Updated Successfully");
+
+            queryClient.invalidateQueries({
+                queryKey: ["get-healthProfiles"]
+            });
+
+        }
+    })
+
+    const handleDelete = (profileId: string) => {
+        deleteHealthProfile.mutate(profileId)
+    }
 
     return (
         <div className="p-4">
@@ -100,6 +127,7 @@ export default function TableHealthProfile() {
                                 </td>
                                 <td
                                     className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-red-500"
+                                    onClick={() => handleDelete(row.original.id)}
                                 >
                                     <Trash size={18} />
                                 </td>
