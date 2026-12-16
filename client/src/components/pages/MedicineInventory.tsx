@@ -1,4 +1,4 @@
-import { ArrowLeft, Plus } from "lucide-react";
+import { ArrowLeft, EllipsisVertical, Plus, Trash } from "lucide-react";
 import { useGetMedicinesQuery } from "../../utils/GetMedicines"
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { columns } from "../../lib/table/MedicineTable"
@@ -79,6 +79,8 @@ export default function MedicineInventory() {
 
                                     </th>
                                 ))}
+                                <th className="p-3 bg-[#d7ecd9] w-10" />
+                                <th className="p-3 bg-[#d7ecd9] w-10" />
                             </tr>
                         ))}
                     </thead>
@@ -96,6 +98,17 @@ export default function MedicineInventory() {
                                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                     </td>
                                 ))}
+                                <td
+                                    className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-black"
+                                    onClick={() => navigate(`/healthProfile/${row.original.id}`)}
+                                >
+                                    <EllipsisVertical size={16} />
+                                </td>
+                                <td
+                                    className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-red-500"
+                                >
+                                    <Trash size={18} />
+                                </td>
                             </tr>
                         ))}
                     </tbody>

@@ -1,4 +1,4 @@
-import { ArrowLeft, Plus } from "lucide-react";
+import { ArrowLeft, EllipsisVertical, List, Plus, Trash } from "lucide-react";
 import { useGetHealthProfile } from "../../../utils/GetHealthProfile";
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from "@tanstack/react-table";
 import { columns } from "../../../lib/table/HealthProfileTable";
@@ -73,6 +73,8 @@ export default function TableHealthProfile() {
 
                                     </th>
                                 ))}
+                                <th className="p-3 bg-[#d7ecd9] w-10" />
+                                <th className="p-3 bg-[#d7ecd9] w-10" />
                             </tr>
                         ))}
                     </thead>
@@ -81,7 +83,6 @@ export default function TableHealthProfile() {
                             <tr
                                 key={row.id}
                                 className="text-sm hover:bg-[#f2f8ed]"
-                                onClick={() => navigate(`/healthProfile/${row.original.id}`)}
                             >
                                 {row.getVisibleCells().map(cell => (
                                     <td
@@ -91,6 +92,17 @@ export default function TableHealthProfile() {
                                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                     </td>
                                 ))}
+                                <td
+                                    className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-black"
+                                    onClick={() => navigate(`/healthProfile/${row.original.id}`)}
+                                >
+                                    <EllipsisVertical size={16} />
+                                </td>
+                                <td
+                                    className="p-3 border-b-2 border-[#f2f7ec] cursor-pointer text-right text-neutral-500 hover:text-red-500"
+                                >
+                                    <Trash size={18} />
+                                </td>
                             </tr>
                         ))}
                     </tbody>
