@@ -1,10 +1,19 @@
 import type { Request, Response } from "express";
 import { prisma } from "../../lib/prismaClient";
 import { generateToken } from "../../Utils/jwt";
+import { LoginSchema } from "../../models/auth/auth.model";
 
 export const Login = async (req: Request, res: Response) => {
     try {
-        const { email, password } = req.body;
+        const input = LoginSchema.safeParse(req.body);
+        if (input.error) {
+            return res.status(400).json({
+                success: false,
+                message: "Validation Error",
+                data: input.error
+            })
+        }
+        const { email, password } = input.data;
 
         if (!email || !password) {
             return res.status(400).json({
