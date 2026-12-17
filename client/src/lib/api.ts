@@ -4,11 +4,12 @@
 const API_BASE = import.meta.env.VITE_API_BASE
 
 export const API_ROUTES = {
-    USELOGINROUTES: {
+    USERLOGINROUTES: {
         POST: `${API_BASE}/auth/user/login`
     },
-    GETUSER: {
-        GET: `${API_BASE}/user/me`
+    USER: {
+        GET: `${API_BASE}/user/me`,
+        UPDATE: `${API_BASE}/user/update/me`
     },
     HEALTHPROFILE: {
         GET: `${API_BASE}/api/healthProfile/get`,

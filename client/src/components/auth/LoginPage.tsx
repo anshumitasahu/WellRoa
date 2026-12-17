@@ -13,7 +13,7 @@ export default function Login() {
 
     const loginUser = useMutation({
         mutationFn: async (data: UserLogin) => {
-            const res = await axios.post<Response>(API_ROUTES.USELOGINROUTES.POST, data, {
+            const res = await axios.post<Response>(API_ROUTES.USERLOGINROUTES.POST, data, {
                 withCredentials: true
             })
 

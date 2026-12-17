@@ -12,6 +12,12 @@ export interface BaseEntity {
     isActive: boolean
 }
 
+export interface UserQuery {
+    name: string
+    email: string
+    password: string
+}
+
 export interface UserLogin {
     email: string
     password: string

@@ -40,3 +40,44 @@ export const GetUser = async (req: Request, res: Response) => {
         })
     }
 }
+
+export const UpdateUser = async (req: Request, res: Response) => {
+    try {
+        const userId = req.user?.id;
+
+        if (!userId) {
+            return res.status(404).json({
+                success: false,
+                message: "Id not found",
+                data: null
+            })
+        }
+
+
+        const { name, email, password } = req.body;
+
+        const updateUser = await prisma.user.update({
+            where: {
+                id: userId
+            },
+            data: {
+                name,
+                email,
+                password
+            }
+        })
+
+        return res.status(201).json({
+            status: true,
+            message: "Updated User's Profile",
+            data: updateUser
+        })
+    } catch (error) {
+        console.log("UpdateUser: ", error);
+        return res.status(500).json({
+            status: false,
+            message: "Internal Error: UpdateUser",
+            data: error
+        })
+    }
+}

@@ -7,7 +7,7 @@ export const useGetUsersQuery = () => {
     return useQuery({
         queryKey: ["get-users"],
         queryFn: async () => {
-            const res = await axios.get<UserQueryResponse>(API_ROUTES.GETUSER.GET, {
+            const res = await axios.get<UserQueryResponse>(API_ROUTES.USER.GET, {
                 withCredentials: true
             })
 
