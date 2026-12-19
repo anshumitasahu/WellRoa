@@ -2,7 +2,7 @@ import { ArrowLeft, EllipsisVertical } from "lucide-react";
 import { useGetUsersQuery } from "../../utils/GetUsers";
 import { useNavigate } from "react-router-dom";
 import { useGetHealthProfile } from "../../utils/GetHealthProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { API_ROUTES } from "../../lib/api";
@@ -52,6 +52,37 @@ export default function Profile() {
         })
     }
 
+    const logoutUser = useMutation({
+        mutationFn: async () => {
+            const res = await axios.post<Response>(API_ROUTES.USER.LOGOUT, {}, {
+                withCredentials: true
+            });
+            return res.data
+        },
+        onSuccess: () => {
+            alert("user logged out suuccessfully")
+
+            queryClient.invalidateQueries({
+                queryKey: ["me"]
+            })
+
+            navigate("/login");
+        }
+    })
+
+
+    const { mutate, isSuccess } = logoutUser;
+
+    useEffect(() => {
+        if (isSuccess) {
+            navigate('/login')
+        }
+    }, [isSuccess])
+
+    const handleUserLogout = () => {
+        mutate()
+    }
+
     if (isLoading) {
         <p>Loading..</p>
     }
@@ -91,7 +122,11 @@ export default function Profile() {
                         >
                             Edit Profile
                         </div>
-                        <div>
+                        <div
+                            onClick={() => {
+                                handleUserLogout()
+                                setIsOpen(false)
+                            }}>
                             Log Out
                         </div>
                     </div>

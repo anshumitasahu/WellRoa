@@ -9,7 +9,8 @@ export const API_ROUTES = {
     },
     USER: {
         GET: `${API_BASE}/user/me`,
-        UPDATE: `${API_BASE}/user/update/me`
+        UPDATE: `${API_BASE}/user/update/me`,
+        LOGOUT: `${API_BASE}/auth/user/logout`
     },
     HEALTHPROFILE: {
         GET: `${API_BASE}/api/healthProfile/get`,

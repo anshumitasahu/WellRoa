@@ -56,7 +56,7 @@ export const Login = async (req: Request, res: Response) => {
                 email: LoginUser?.email,
                 createdAt: LoginUser?.createdAt,
                 createdBy: LoginUser?.createdBy,
-                isAcitve: LoginUser?.isActive,
+                isActive: LoginUser?.isActive,
                 Cookie: token
             }
         })
@@ -64,6 +64,30 @@ export const Login = async (req: Request, res: Response) => {
         return res.status(500).json({
             success: false,
             message: "Internal Error"
+        })
+    }
+}
+
+export const Logout = async (req: Request, res: Response) => {
+    try {
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            path: "/"
+        })
+
+        return res.status(200).json({
+            success: true,
+            message: "User logged out Successfully",
+            data: null
+        })
+    } catch (error) {
+        console.log("LogOut: ", error)
+        return res.status(200).json({
+            success: false,
+            message: "Internal Error: Logout User",
+            data: error
         })
     }
 }

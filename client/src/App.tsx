@@ -8,6 +8,7 @@ import TableHealthProfile from "./components/pages/Health Profile/TableHealthPro
 import CreateHealthProfile from "./components/pages/Health Profile/CreateHealthPRofileFrom"
 import CreateMedicine from "./components/pages/CreateMedicines"
 import Auth from "./components/auth/Auth"
+import Register from "./components/auth/Register"
 
 function App() {
 
@@ -16,7 +17,7 @@ function App() {
       <BrowserRouter>
         <Auth>
           <Routes>
-            <Route path="/" element={<Login />} />
+            <Route path="/login" element={<Login />} />
             <Route path="/home" element={<HomePage />} />
             <Route path="/me" element={<Profile />} />
             <Route path="/medicine-inventory" element={<MedicineInventory />} />
@@ -24,6 +25,7 @@ function App() {
             <Route path="/healthProfile" element={<TableHealthProfile />} />
             <Route path="/createHealthProfile" element={<CreateHealthProfile />} />
             <Route path="/createMed" element={<CreateMedicine />} />
+            <Route path="/" element={<Register />} />
           </Routes>
         </Auth>
       </BrowserRouter>

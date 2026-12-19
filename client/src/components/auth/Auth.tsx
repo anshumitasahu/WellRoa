@@ -11,10 +11,12 @@ export default function Auth({
 }: {
     children: ReactNode
 }) {
+    const location = useLocation();
+
     const { isLoading, isSuccess, data } = useQuery({
         queryKey: ["me"],
         queryFn: async () => {
-            const res = await axios.get(API_ROUTES.MEDICINE.GET, {
+            const res = await axios.get(API_ROUTES.USER.GET, {
                 withCredentials: true
             })
             return res.data;
@@ -32,11 +34,10 @@ export default function Auth({
     }
 
     const isAuthenticated = isSuccess && data?.success;
-    const location = useLocation();
 
     if (!isAuthenticated) {
-        if (location.pathname !== "/auth") {
-            return <Navigate to="/auth" replace />;
+        if (location.pathname !== "/login") {
+            return <Navigate to="/login" replace />;
         }
         return <>{children}</>;
     }

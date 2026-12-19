@@ -1,5 +1,5 @@
-import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import type { UserLogin } from "../../types/types";
 import axios from "axios";
 import { API_ROUTES } from "../../lib/api";
@@ -8,6 +8,8 @@ import { useNavigate } from "react-router-dom";
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+
+    const queryClient = useQueryClient();
 
     const navigate = useNavigate()
 
@@ -21,14 +23,27 @@ export default function Login() {
         },
         onSuccess: () => {
             alert("Login Successfull");
+
+            queryClient.invalidateQueries({
+                queryKey: ["me"]
+            })
+
             setEmail("");
             setPassword("");
             navigate("/home")
         }
     })
 
+    const { mutate, isSuccess } = loginUser;
+
+    useEffect(() => {
+        if (isSuccess) {
+            navigate('/me')
+        }
+    }, [isSuccess])
+
     const handleLoginUser = () => {
-        loginUser.mutate({
+        mutate({
             email,
             password
         })
