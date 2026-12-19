@@ -4,13 +4,16 @@ import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel
 import { columns } from "../../lib/table/MedicineTable"
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { MedicineUpdateQuery } from "../../types/types";
+import axios from "axios";
+import { API_ROUTES } from "../../lib/api";
 
 export default function MedicineInventory() {
     const [globalFilter, setGlobalFilter] = useState("");
     const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 });
 
     const { data: getMedicinesResponse, isLoading, isError } = useGetMedicinesQuery();
-
     const medicine = getMedicinesResponse?.data ?? []
 
     const table = useReactTable({
@@ -27,7 +30,36 @@ export default function MedicineInventory() {
         getPaginationRowModel: getPaginationRowModel(),
     })
 
+    const [remainingQuantity, setRemainingQuantity] = useState<number>(0)
+    const [initialQuantity, setInitialQuantity] = useState<number>(1);
+
+
+    const queryClient = useQueryClient();
+
     const navigate = useNavigate();
+
+    const updateMeds = useMutation({
+        mutationFn: async (data: MedicineUpdateQuery) => {
+            const res = await axios.patch<Response>(API_ROUTES.MEDICINE.UPDATE, data, {
+                withCredentials: true
+            });
+            return res.data;
+        },
+        onSuccess: () => {
+            alert("MEDICINE updated successfully");
+
+            queryClient.invalidateQueries({
+                queryKey: ["get-Meds"]
+            })
+        }
+    })
+
+    const handleUpdateMedicine = () => {
+        updateMeds.mutate({
+            remainingQuantity,
+            initialQuantity
+        })
+    }
 
     if (isLoading) {
         return <p>Loading..</p>

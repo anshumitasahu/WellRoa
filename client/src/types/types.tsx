@@ -43,7 +43,7 @@ export interface HealthProfile {
     type: HealthProfileType;
     ongoingHealthIssue: string | null;
     medicalHistory: string | null;
-    ongoingMedicines: OngoingMedicineWithDetails[]
+    ongoingMedicines: OngoingMedicines[]
 }
 
 export interface HealthProfileQuery {
@@ -54,8 +54,21 @@ export interface HealthProfileQuery {
     medicalHistory: string | null;
 }
 
-export interface HealthProfileQueryResponse extends Response {
-    data: HealthProfile[]
+export interface HealthProfileQueryResponse {
+    data: {
+        id: string;
+        name: string;
+        dateOfBirth: Date;
+        type: HealthProfileType;
+        ongoingHealthIssue: string | null;
+        medicalHistory: string | null;
+        userId: string;
+        ongoingMedicines: {
+            medicine: {
+                name: string;
+            };
+        }[]
+    }[]
 }
 
 export interface HealthProfileByIdQueryResponse extends Response {
@@ -117,4 +130,9 @@ export interface OngoingMedicines {
 export interface OngoingMedicineWithDetails extends OngoingMedicines {
     medicine: Medicines;
     healthProfile: HealthProfile | null;
+}
+
+export interface MedicineUpdateQuery {
+    remainingQuantity: number,
+    initialQuantity: number
 }

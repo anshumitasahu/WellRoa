@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { API_ROUTES } from "../../lib/api";
-import type { User, UserQuery } from "../../types/types";
+import type { UserQuery } from "../../types/types";
 
 export default function Profile() {
     const [isOpen, setIsOpen] = useState(false);

@@ -81,3 +81,34 @@ export const GetMedicine = async (req: Request, res: Response) => {
         })
     }
 }
+
+export const UpdateMedicine = async (req: Request, res: Response) => {
+    try {
+        const userId = req.user?.id;
+
+        const { remainingQuantity, initialQuantity } = req.body
+
+        const updateMedicine = await prisma.medicine.update({
+            where: {
+                id: userId
+            },
+            data: {
+                remainingQuantity,
+                initialQuantity,
+            }
+        })
+
+        return res.status(201).json({
+            success: true,
+            message: "Medicne updated successfully",
+            data: updateMedicine
+        })
+    } catch (error) {
+        console.log("UpdateMedicine: ", error);
+        return res.status(500).json({
+            success: false,
+            message: "Internal Error: UpdateMedicine",
+            data: null
+        })
+    }
+}

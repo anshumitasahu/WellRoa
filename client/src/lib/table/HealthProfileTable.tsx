@@ -1,7 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { HealthProfile } from "../../types/types";
 
-const calculateAge = (dateOfBirth?: string | Date | null) => {
+export const calculateAge = (dateOfBirth?: string | Date | null) => {
     if (!dateOfBirth) {
         return null
     }
@@ -18,23 +18,3 @@ const calculateAge = (dateOfBirth?: string | Date | null) => {
 
     return `${age} years`;
 }
-
-export const columns: ColumnDef<HealthProfile>[] = [
-    {
-        accessorKey: "id",
-        header: "ID"
-    },
-    {
-        accessorKey: "name",
-        header: "Name"
-    },
-    {
-        accessorKey: "dateOfBirth",
-        header: "Age",
-        cell: ({ getValue }) => calculateAge(getValue<Date>())
-    },
-    {
-        accessorKey: "type",
-        header: "Member Type"
-    }
-]

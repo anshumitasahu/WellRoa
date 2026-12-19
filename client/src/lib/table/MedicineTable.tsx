@@ -3,10 +3,6 @@ import type { Medicines } from "../../types/types";
 
 export const columns: ColumnDef<Medicines>[] = [
     {
-        accessorKey: "id",
-        header: "ID"
-    },
-    {
         accessorKey: "name",
         header: "Name"
     },
@@ -28,7 +24,7 @@ export const columns: ColumnDef<Medicines>[] = [
     {
         accessorKey: "remainingQuantity",
         header: "Remaining",
-        cell: ({row}) => (
+        cell: ({ row }) => (
             <div>
                 {row.original.remainingQuantity}/{row.original.initialQuantity}
             </div>
