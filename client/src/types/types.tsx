@@ -43,7 +43,11 @@ export interface HealthProfile {
     type: HealthProfileType;
     ongoingHealthIssue: string | null;
     medicalHistory: string | null;
-    ongoingMedicines: OngoingMedicines[]
+    ongoingMedicines: {
+        medicine: {
+            name: string;
+        };
+    }[]
 }
 
 export interface HealthProfileQuery {

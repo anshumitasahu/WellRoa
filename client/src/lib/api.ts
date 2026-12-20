@@ -23,5 +23,9 @@ export const API_ROUTES = {
         GET: `${API_BASE}/api/medicine/get`,
         POST: `${API_BASE}/api/medicine/create`,
         UPDATE: `${API_BASE}/api/medicine/update`
+    },
+    ONGOINGMEDICINE: {
+        POST: (id: string) => `${API_BASE}/api/ongoingMeds/create/${id}`,
+        get: `${API_BASE}/api/ongoingMeds/`
     }
 } 

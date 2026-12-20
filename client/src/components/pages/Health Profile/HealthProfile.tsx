@@ -3,8 +3,10 @@ import axios from "axios"
 import type { HealthProfileByIdQueryResponse, HealthProfileQuery, HealthProfileType } from "../../../types/types"
 import { API_ROUTES } from "../../../lib/api"
 import { useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, Pen } from "lucide-react"
+import { ArrowLeft, EllipsisVertical, Pen, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useGetMedicinesQuery } from "../../../utils/GetMedicines"
+import CreateOngoingMeds from "../CreateOngoingMeds"
 
 export const useGetHealthProfileById = (id: string) => {
     return useQuery({
@@ -18,6 +20,20 @@ export const useGetHealthProfileById = (id: string) => {
             return res.data;
         }
     })
+}
+
+export interface OngoingMedicines {
+    startedAt: String;
+    takingMedicine: boolean;
+    discontinuedAt: Date | null;
+    dosage: string;
+    frequency: string;
+    endDate: Date | null;
+    medicineId: string;
+    healthProfileId: string | null;
+    medicine: {
+        name: string;
+    }
 }
 
 export default function HealthProfile() {
@@ -47,11 +63,14 @@ export default function HealthProfile() {
 
     const [ongoingHealthIssue, setOngoingHealthIssue] = useState(healthProfile?.ongoingHealthIssue ?? null);
     const [medicalHistory, setMedicalHistory] = useState(healthProfile?.medicalHistory ?? "");
-    // const [ongoingMedicines, setOngoingMedicines] = useState<string[]>([]);
+    const [ongoingMedicines, setOngoingMedicines] = useState<string>('');
     const [name, setName] = useState(healthProfile?.name ?? "")
     const [dateOfBirth, setDateOfBirth] = useState(healthProfile?.dateOfBirth ?? String(healthProfile?.dateOfBirth));
     const [type, setType] = useState<HealthProfileType>(healthProfile?.type ?? "PET");
+
     const [isEditing, setIsEditing] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+    const [isOpenForm, setIsOpenForm] = useState(false);
 
     useEffect(() => {
         if (healthProfile) {
@@ -95,7 +114,6 @@ export default function HealthProfile() {
 
     const healthProfileTypes: HealthProfileType[] = ["HUMAN", "PET"];
 
-
     if (isLoading) {
         return <p>Loadong...</p>
     }
@@ -106,9 +124,11 @@ export default function HealthProfile() {
 
     if (!healthProfile) { return <p>Member not found</p> }
 
+    if (!id) return;
+
     return (
         <div className="p-4 flex flex-col h-screen overflow-scroll">
-            <div>
+            <div> {/*head*/}
                 <ArrowLeft onClick={() => navigate(-1)} />
                 <div className="border-b border-neutral-300 flex items-center p-4 pb-8 justify-between">
                     <div className="flex gap-5 items-center text-[#163501]">
@@ -196,54 +216,63 @@ export default function HealthProfile() {
                 </div>
             </div>
 
-            {/* <div>
+            {/*Onging meds class*/}
+            <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3] relative">
                 <div className="flex justify-between items-center">
                     <p className="text-lg font-bold">Ongoing Medicine</p>
-                    {isEditingOngoingMed ? (
-                        <div
-                            className="bg-green-600 px-2 py-1 rounded-lg text-white font-semibold text-sm"
-                            onClick={() => setIsEditingOngoingMeds(false)}
-                        >
-                            Save
-                        </div>
-                    ) : (
-                        <Pen
-                            size={16}
-                            onClick={() => setIsEditingOngoingMeds(true)}
-                        />
-                    )}
-                </div>
-                {isEditingOngoingMed ? (
-                    <select
-                        name="" id=""
-                        className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs w-full"
-                        value={ongoingMedicines}
-                        onChange={(e) => setOngoingMedicines(e.target.value)}
+                    <button
+                        className="px-3 py-1.5 text-sm font-bold rounded-md text-white bg-[#619651] flex gap-2 items-center"
+                        onClick={() => setIsOpenForm(true)}
                     >
-                        {healthProfile?.ongoingMedicines?.length ? (
-                            healthProfile.ongoingMedicines.map((med) => (
-                                <option key={med.id} value={med.medicine.name}>
-                                    {med.medicine.name}
-                                </option>
-                            ))
-                        ) : (
-                            <option value="">Select</option>
-                        )}
-                    </select>
-                ) : (
-                    <div className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs">
-                        {healthProfile?.ongoingMedicines?.length ? (
-                            healthProfile.ongoingMedicines.map((med) => (
-                                <div key={med.id}>
-                                    {med.medicine.name}
-                                </div>
-                            ))
-                        ) : (
-                            "No Ongoing Medicines"
-                        )}
+                        <Plus size={16} /> Add Meds
+                    </button>
+                </div>
+                {isOpenForm && (
+                    <div className="fixed inset-0 bg-black/30 flex items-center justify-center">
+                        <CreateOngoingMeds
+                            onClose={() => setIsOpenForm(false)}
+                            profileId={id}
+                        />
                     </div>
                 )}
-            </div> */}
+                <div className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs">
+                    {healthProfile?.ongoingMedicines?.length ? (
+                        healthProfile.ongoingMedicines.map((med) => (
+                            <div
+                                key={med.medicine.name}
+                                className="relative"
+                            >
+                                <div
+                                    className="flex justify-between items-center"
+                                >
+                                    {med.medicine.name}
+                                    <button
+                                        onClick={() => setIsOpen(!isOpen)}
+                                    >
+                                        <EllipsisVertical size={16} />
+                                    </button>
+                                </div>
+                                {isOpen && (
+                                    <div className="absolute right-5 top-3 bg-white shadow-md flex flex-col gap-2 p-2 border border-neutral-200 rounded-xl">
+                                        <div
+                                            className="border-b border-neutral-200 pb-2"
+                                        >
+                                            edit
+                                        </div>
+                                        <div>
+                                            get more info
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        ))
+                    ) : (
+                        "No Ongoing Medicines"
+                    )}
+                </div>
+            </div>
+
+            {/* health issuse, medical history */}
             <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3]">
                 <div>
                     <p className="text-lg font-bold">Ongoing Health Issue</p>
@@ -284,6 +313,8 @@ export default function HealthProfile() {
                     )}
                 </div>
             </div>
+
+            {/* observed symptom */}
             <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3]">
                 <p className="text-lg font-bold">Observed Symptoms</p>
                 {isEditing ? (
@@ -291,13 +322,21 @@ export default function HealthProfile() {
                         name="" id=""
                         className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs w-full"
                     >
-                        {healthProfile.medicalHistory}
+                        {healthProfile.ongoingMedicines.map((meds) => (
+                            <div key={meds.medicine.name}>
+                                {meds.medicine.name}
+                            </div>
+                        ))}
                     </textarea>
                 ) : (
                     <div
                         className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs"
                     >
-                        {healthProfile.medicalHistory ? healthProfile.medicalHistory : "No Ongoing Health Issue"}
+                        {healthProfile.ongoingMedicines ? healthProfile.ongoingMedicines.map((meds) => (
+                            <div key={meds.medicine.name}>
+                                {meds.medicine.name}
+                            </div>
+                        )) : "No Ongoing Health Issue"}
                     </div>
                 )}
             </div>

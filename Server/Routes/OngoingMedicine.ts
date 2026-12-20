@@ -1,11 +1,10 @@
 import express from "express";
 import { middleWare } from "../Utils/middleware";
-import { CreateOngoingMedicine, GetOngoingMedicine, GetOngoingMedicinesById } from "../Controllers/OngoingMedicine";
+import { CreateOngoingMedicine, GetOngoingMedicinesById } from "../Controllers/OngoingMedicine";
 
 const router = express.Router();
 
-router.post("/create", middleWare, CreateOngoingMedicine);
-router.get("/get", middleWare, GetOngoingMedicine);
+router.post("/create/:id", middleWare, CreateOngoingMedicine);
 router.get("/getById/:id", middleWare, GetOngoingMedicinesById)
 
 export default router;

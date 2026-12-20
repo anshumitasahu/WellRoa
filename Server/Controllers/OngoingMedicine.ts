@@ -3,7 +3,20 @@ import { prisma } from "../lib/prismaClient";
 
 export const CreateOngoingMedicine = async (req: Request, res: Response) => {
     try {
-        const { medicineId, startedAt, dosage, frequency, healthProfileId } = req.body;
+        const { id } = req.params
+
+        if (!id) {
+            return res.status(0).json({
+                success: false,
+                message: "User not found"
+            })
+        }
+
+        if (typeof id !== "string") {
+            return res.status(400).json({ message: "Invalid HealthProfile ID" });
+        }
+
+        const { medicineId, startedAt, dosage, frequency } = req.body;
 
         const createOngoingMedicine = await prisma.ongoingMedicine.create({
             data: {
@@ -11,7 +24,14 @@ export const CreateOngoingMedicine = async (req: Request, res: Response) => {
                 startedAt: new Date(startedAt),
                 dosage,
                 frequency,
-                healthProfileId
+                healthProfileId: id
+            },
+            include: {
+                medicine: {
+                    select: {
+                        name: true
+                    }
+                }
             }
         })
 
@@ -25,41 +45,6 @@ export const CreateOngoingMedicine = async (req: Request, res: Response) => {
         return res.status(500).json({
             success: false,
             message: "OngoingMedicine can't be created",
-            data: error
-        })
-    }
-}
-
-export const GetOngoingMedicine = async (req: Request, res: Response) => {
-    try {
-        const userId = req.user?.id;
-
-
-        const ongoingMedicine = await prisma.ongoingMedicine.findMany({
-            where: {
-                medicine: {
-                    is: {
-                        userId: userId
-                    }
-                }
-            },
-            include: {
-                medicine: true,
-                healthProfile: true
-            }
-        })
-
-        return res.status(200).json({
-            success: true,
-            message: "Ongoing Medicines fetched successfully",
-            data: ongoingMedicine
-        })
-
-    } catch (error) {
-        console.log("OngoingMedicine: ", error)
-        return res.status(500).json({
-            success: false,
-            message: "OngoingMedicine cant be fetched: Internal Error",
             data: error
         })
     }
