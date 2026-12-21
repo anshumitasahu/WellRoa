@@ -67,8 +67,8 @@ export default function CreateOngoingMeds({ onClose, profileId }: FormTypes) {
   const medicine = data?.data
 
   return (
-    <div className="bg-white p-10 shadow-md shadow-green-600/40 border border-green-600/40 rounded-2xl">
-      <div className="flex items-center">
+    <div className="bg-white p-2 rounded-2xl border border-white shadow-lg shadow-white/50 w-200">
+      <div className="flex items-center gap-10 border-b border-neutral-300 p-4">
         <button>
           <X
             onClick={onClose}
@@ -78,82 +78,84 @@ export default function CreateOngoingMeds({ onClose, profileId }: FormTypes) {
           Create Ongoing Meds
         </h1>
       </div>
-      <div>
-        Select Medicine
-        <select
-          name="med" id="med"
-          value={medicineId}
-          onChange={(e) => setMedicineId(e.target.value)}
-        >
-          <option value="">
-            Select
-          </option>
-          {medicine?.map((med) => (
-            <option value={med.id}>
-              {med.name}
+      <div className="p-6 mt-1">
+        <div>
+          Select Medicine
+          <select
+            name="med" id="med"
+            value={medicineId}
+            onChange={(e) => setMedicineId(e.target.value)}
+          >
+            <option value="">
+              Select
             </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        Starting Date:
-        <input
-          type="date"
-          value={startedAt}
-          onChange={(e) => setStartedAt(e.target.value)}
-        />
-      </div>
-      <div>
-        Dosage
-        <input
-          type="text"
-          value={dosage}
-          onChange={(e) => setDosage(e.target.value)}
-          placeholder="e.g: 5 drops"
-        />
-      </div>
-      <div>
-        Frequency
-        <input
-          type="text"
-          value={frequency}
-          onChange={(e) => setFrequency(e.target.value)}
-          placeholder="e.g: twice daily"
-        />
-      </div>
-      <div>
-        takingMedicine
-        <select
-          name="" id=""
-          value={String(takingMedicine)}
-          onChange={(e) => setTakingMedicine(e.target.value === "true")}
-        >
-          <option value="true">true</option>
-          <option value="false">false</option>
-        </select>
-      </div>
-      <div>
-        Discontinued At
-        <input
-          type="date"
-          value={discontinuedAt}
-          onChange={(e) => setDiscontinuedAt(e.target.value)}
-        />
-      </div>
-      <div>
-        endDate
-        <input
-          type="date"
-          value={endDate}
-          onChange={(e) => setendDate(e.target.value)}
-        />
-      </div>
-      <div>
-        <button
-          onClick={handleCreateMeds}
-        >
-          Add
-        </button>
+            {medicine?.map((med) => (
+              <option value={med.id}>
+                {med.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          Starting Date:
+          <input
+            type="date"
+            value={startedAt}
+            onChange={(e) => setStartedAt(e.target.value)}
+          />
+        </div>
+        <div>
+          Dosage
+          <input
+            type="text"
+            value={dosage}
+            onChange={(e) => setDosage(e.target.value)}
+            placeholder="e.g: 5 drops"
+          />
+        </div>
+        <div>
+          Frequency
+          <input
+            type="text"
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value)}
+            placeholder="e.g: twice daily"
+          />
+        </div>
+        <div>
+          takingMedicine
+          <select
+            name="" id=""
+            value={String(takingMedicine)}
+            onChange={(e) => setTakingMedicine(e.target.value === "true")}
+          >
+            <option value="true">true</option>
+            <option value="false">false</option>
+          </select>
+        </div>
+        <div>
+          Discontinued At
+          <input
+            type="date"
+            value={discontinuedAt}
+            onChange={(e) => setDiscontinuedAt(e.target.value)}
+          />
+        </div>
+        <div>
+          endDate
+          <input
+            type="date"
+            value={endDate}
+            onChange={(e) => setendDate(e.target.value)}
+          />
+        </div>
+        <div>
+          <button
+            onClick={handleCreateMeds}
+          >
+            Add
+          </button>
+        </div>
       </div>
     </div>
   )

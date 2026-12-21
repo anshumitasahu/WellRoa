@@ -245,14 +245,14 @@ export default function HealthProfile() {
                                             <EllipsisVertical size={16} />
                                         </button>
                                         {activeMenu === med.id && (
-                                            <div className="absolute right-0 top-full z-20 bg-white shadow-md mt-1 flex flex-col gap-2 p-2 border border-neutral-200 rounded-xl min-w-36">
-                                                <div className="border-b border-neutral-200 pb-2 cursor-pointer"
+                                            <div className="absolute right-0 top-full z-20 bg-white shadow-md mt-1 flex flex-col gap-2 p-2 border border-neutral-200 rounded-xl min-w-36 transition-all duration-1000">
+                                                <div className="cursor-pointer  hover:bg-neutral-100 px-2 py-0.5 rounded-sm transition-colors duration-300 ease-in-out"
                                                     onClick={() => setActiveMenu(null)}
                                                 >
                                                     Edit
                                                 </div>
 
-                                                <div className="cursor-pointer"
+                                                <div className="cursor-pointer hover:bg-neutral-100 px-2 py-0.5 rounded-sm transition-colors duration-300 ease-in-out"
                                                     onClick={() => {
                                                         setIsOpen(true)
                                                         setActiveInfo(med.id)
@@ -277,7 +277,8 @@ export default function HealthProfile() {
                             <div className="flex items-center justify-center fixed inset-0 bg-black/50 z-50">
                                 <InfoOngoingMeds
                                     medId={activeInfo}
-                                    onClose={() => setIsOpen(false)} />
+                                    onClose={() => setIsOpen(false)}
+                                />
                             </div>
                         )
                     }

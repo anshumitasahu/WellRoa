@@ -19,13 +19,15 @@ model User {
   dateOfBirth DateTime
   password    String
 
-  createdAt      DateTime        @default(now())
-  createdBy      String          @default("System")
-  updatedAt      DateTime        @updatedAt()
-  updatedBy      String          @default("System")
-  isActive       Boolean         @default(true)
   healthProfiles HealthProfile[]
   medicines      Medicine[]
+  vaccines       Vaccine[]
+
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
 }
 
 model Medicine {
@@ -58,15 +60,25 @@ model HealthProfile {
   userId      String
   name        String
   dateOfBirth DateTime
+  gender      String
+  bloodGroup  String?
   type        HealthProfileType
 
   ongoingHealthIssue String?
   medicalHistory     String?
+  symptoms           String?
 
   ongoingMedicines OngoingMedicine[]
   vaccines         Vaccine[]
+  appointments     Appointments[]
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
 }
 
 model OngoingMedicine {
@@ -80,17 +92,31 @@ model OngoingMedicine {
   frequency       String
   endDate         DateTime?
 
-  medicine      Medicine       @relation(fields: [medicineId], references: [id])
+  medicine      Medicine       @relation(fields: [medicineId], references: [id], onDelete: Restrict)
   healthProfile HealthProfile? @relation(fields: [healthProfileId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
 }
 
 model Vaccine {
   id              String @id @default(uuid())
+  userId          String
   healthProfileId String
   takingFor       String
 
   healthProfile HealthProfile @relation(fields: [healthProfileId], references: [id], onDelete: Cascade)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   vaccineDoses  VaccineDose[]
+
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
 }
 
 model VaccineDose {
@@ -103,7 +129,34 @@ model VaccineDose {
 
   vaccine Vaccine @relation(fields: [vaccineId], references: [id], onDelete: Cascade)
 
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
+
   @@unique([vaccineId, doseNumber])
+}
+
+model Appointments {
+  id               String   @id @default(uuid())
+  healthProfileId  String
+  appointmentPlace String
+  doctorName       String?
+  date             DateTime
+  time             DateTime
+  followUp         String?
+  reason           String
+  doctorSuggestion String?
+  checkUps         String?
+
+  healthProfile HealthProfile @relation(fields: [healthProfileId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  createdBy String   @default("System")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("System")
+  isActive  Boolean  @default(true)
 }
 
 enum HealthProfileType {
