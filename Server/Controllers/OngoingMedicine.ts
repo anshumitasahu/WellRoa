@@ -55,6 +55,8 @@ export const GetOngoingMedicinesById = async (req: Request, res: Response) => {
         const id = req.params.id;
         const userId = req.user?.id;
 
+        // console.log("Received ID:", req.params.id);
+
         if (typeof id !== "string") {
             return res.status(400).json({ message: "Invalid HealthProfile ID" });
         }
@@ -65,18 +67,17 @@ export const GetOngoingMedicinesById = async (req: Request, res: Response) => {
             })
         }
 
-        const getOngoingMedicinesById = await prisma.ongoingMedicine.findMany({
+        const getOngoingMedicinesById = await prisma.ongoingMedicine.findFirst({
             where: {
+                id,
                 healthProfile: {
                     is: {
-                        id,
                         userId
                     }
                 }
             },
             include: {
-                medicine: true,
-                healthProfile: true
+                medicine: true
             }
         })
 

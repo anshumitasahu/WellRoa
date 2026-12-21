@@ -5,8 +5,8 @@ import { API_ROUTES } from "../../../lib/api"
 import { useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, EllipsisVertical, Pen, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
-import { useGetMedicinesQuery } from "../../../utils/GetMedicines"
 import CreateOngoingMeds from "../CreateOngoingMeds"
+import InfoOngoingMeds from "../InfoOngoingMeds"
 
 export const useGetHealthProfileById = (id: string) => {
     return useQuery({
@@ -20,20 +20,6 @@ export const useGetHealthProfileById = (id: string) => {
             return res.data;
         }
     })
-}
-
-export interface OngoingMedicines {
-    startedAt: String;
-    takingMedicine: boolean;
-    discontinuedAt: Date | null;
-    dosage: string;
-    frequency: string;
-    endDate: Date | null;
-    medicineId: string;
-    healthProfileId: string | null;
-    medicine: {
-        name: string;
-    }
 }
 
 export default function HealthProfile() {
@@ -63,14 +49,15 @@ export default function HealthProfile() {
 
     const [ongoingHealthIssue, setOngoingHealthIssue] = useState(healthProfile?.ongoingHealthIssue ?? null);
     const [medicalHistory, setMedicalHistory] = useState(healthProfile?.medicalHistory ?? "");
-    const [ongoingMedicines, setOngoingMedicines] = useState<string>('');
     const [name, setName] = useState(healthProfile?.name ?? "")
     const [dateOfBirth, setDateOfBirth] = useState(healthProfile?.dateOfBirth ?? String(healthProfile?.dateOfBirth));
     const [type, setType] = useState<HealthProfileType>(healthProfile?.type ?? "PET");
 
     const [isEditing, setIsEditing] = useState(false);
-    const [isOpen, setIsOpen] = useState(false);
     const [isOpenForm, setIsOpenForm] = useState(false);
+    const [activeMenu, setActiveMenu] = useState<string | null>(null);
+    const [isOpen, setIsOpen] = useState(false)
+    const [activeInfo, setActiveInfo] = useState<string | null>(null)
 
     useEffect(() => {
         if (healthProfile) {
@@ -228,47 +215,72 @@ export default function HealthProfile() {
                     </button>
                 </div>
                 {isOpenForm && (
-                    <div className="fixed inset-0 bg-black/30 flex items-center justify-center">
+                    <div className="fixed inset-0 z-60 bg-black/30 flex items-center justify-center">
                         <CreateOngoingMeds
                             onClose={() => setIsOpenForm(false)}
                             profileId={id}
                         />
                     </div>
                 )}
-                <div className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs">
+                <div className="relative">
                     {healthProfile?.ongoingMedicines?.length ? (
                         healthProfile.ongoingMedicines.map((med) => (
                             <div
-                                key={med.medicine.name}
-                                className="relative"
+                                key={med.id}
+                                className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs mb-3"
                             >
                                 <div
-                                    className="flex justify-between items-center"
+                                    className="flex justify-between items-center relative"
                                 >
                                     {med.medicine.name}
-                                    <button
-                                        onClick={() => setIsOpen(!isOpen)}
-                                    >
-                                        <EllipsisVertical size={16} />
-                                    </button>
-                                </div>
-                                {isOpen && (
-                                    <div className="absolute right-5 top-3 bg-white shadow-md flex flex-col gap-2 p-2 border border-neutral-200 rounded-xl">
-                                        <div
-                                            className="border-b border-neutral-200 pb-2"
+                                    <div className="relative">
+                                        <button
+                                            onClick={() =>
+                                                setActiveMenu(
+                                                    activeMenu === med.id ? null : med.id
+                                                )
+                                            }
+                                            className="relative"
                                         >
-                                            edit
-                                        </div>
-                                        <div>
-                                            get more info
-                                        </div>
+                                            <EllipsisVertical size={16} />
+                                        </button>
+                                        {activeMenu === med.id && (
+                                            <div className="absolute right-0 top-full z-20 bg-white shadow-md mt-1 flex flex-col gap-2 p-2 border border-neutral-200 rounded-xl min-w-36">
+                                                <div className="border-b border-neutral-200 pb-2 cursor-pointer"
+                                                    onClick={() => setActiveMenu(null)}
+                                                >
+                                                    Edit
+                                                </div>
+
+                                                <div className="cursor-pointer"
+                                                    onClick={() => {
+                                                        setIsOpen(true)
+                                                        setActiveInfo(med.id)
+                                                        setActiveMenu(null)
+                                                        console.log(med.id);
+                                                    }}
+                                                >
+                                                    Get more info
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
-                                )}
+                                </div>
                             </div>
                         ))
                     ) : (
                         "No Ongoing Medicines"
                     )}
+                    {/*Open Info Of Ongoing Meds Modal*/}
+                    {
+                        isOpen && activeInfo && (
+                            <div className="flex items-center justify-center fixed inset-0 bg-black/50 z-50">
+                                <InfoOngoingMeds
+                                    medId={activeInfo}
+                                    onClose={() => setIsOpen(false)} />
+                            </div>
+                        )
+                    }
                 </div>
             </div>
 

@@ -34,8 +34,6 @@ export default function CreateOngoingMeds({ onClose, profileId }: FormTypes) {
   const [endDate, setendDate] = useState('');
   const [name, setName] = useState('')
 
-  console.log(profileId)
-
   const createMeds = useMutation({
     mutationFn: async (data: OngoingMedicines) => {
       if (!profileId) return;
@@ -69,7 +67,7 @@ export default function CreateOngoingMeds({ onClose, profileId }: FormTypes) {
   const medicine = data?.data
 
   return (
-    <div className="bg-white p-10 absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-md shadow-green-600/40 border border-green-600/40 rounded-2xl">
+    <div className="bg-white p-10 shadow-md shadow-green-600/40 border border-green-600/40 rounded-2xl">
       <div className="flex items-center">
         <button>
           <X

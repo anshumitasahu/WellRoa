@@ -45,6 +45,7 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
 export const GetHealthProfile = async (req: Request, res: Response) => {
     try {
         const userId = req.user?.id;
+        const id = req.body
 
         if (!userId) {
             return res.status(400).json({
@@ -60,9 +61,11 @@ export const GetHealthProfile = async (req: Request, res: Response) => {
             include: {
                 ongoingMedicines: {
                     select: {
+                        id,
                         medicine: {
                             select: {
-                                name: true
+                                name: true,
+                                id: true
                             }
                         }
                     }

@@ -44,8 +44,10 @@ export interface HealthProfile {
     ongoingHealthIssue: string | null;
     medicalHistory: string | null;
     ongoingMedicines: {
+        id: string,
         medicine: {
             name: string;
+            id: string;
         };
     }[]
 }
@@ -99,7 +101,6 @@ export interface Medicines {
     updatedBy: string;
     isActive: boolean;
     userId: string;
-    ongoingMedicines: OngoingMedicineWithDetails[]
 }
 
 export interface MedicineQuery {
@@ -131,9 +132,21 @@ export interface OngoingMedicines {
     healthProfileId: string | null;
 }
 
-export interface OngoingMedicineWithDetails extends OngoingMedicines {
-    medicine: Medicines;
-    healthProfile: HealthProfile | null;
+interface OngoingMedicineWithDetails {
+    id: string;
+    startedAt: Date;
+    takingMedicine: boolean;
+    discontinuedAt: Date | null;
+    dosage: string;
+    frequency: string;
+    endDate: Date | null;
+    medicineId: string;
+    healthProfileId: string | null;
+    medicine: Medicines
+}
+
+export interface OngoingMedicineQueryResponse extends Response {
+    data: OngoingMedicineWithDetails | null;
 }
 
 export interface MedicineUpdateQuery {
