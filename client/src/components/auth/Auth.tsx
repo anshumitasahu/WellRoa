@@ -36,7 +36,7 @@ export default function Auth({
     const isAuthenticated = isSuccess && data?.success;
 
     if (!isAuthenticated) {
-        if (location.pathname !== "/login") {
+        if (location.pathname !== "/login" && location.pathname !== "/") {
             return <Navigate to="/login" replace />;
         }
         return <>{children}</>;

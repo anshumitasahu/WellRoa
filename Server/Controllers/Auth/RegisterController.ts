@@ -4,14 +4,13 @@ import { generateToken } from "../../Utils/jwt";
 
 export const UserRegister = async (req: Request, res: Response) => {
     try {
-        const { name, email, password, dateOfBirth } = req.body;
+        const { name, email, password } = req.body;
 
         const user = await prisma.user.create({
             data: {
                 name,
                 email,
                 password,
-                dateOfBirth: new Date(req.body.dateOfBirth)
             }
         });
 
