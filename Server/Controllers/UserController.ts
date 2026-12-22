@@ -33,6 +33,7 @@ export const GetUser = async (req: Request, res: Response) => {
             }
         })
     } catch (error) {
+        console.log("getUser: ", error)
         return res.status(500).json({
             success: false,
             message: "Internal Error: GetUser",

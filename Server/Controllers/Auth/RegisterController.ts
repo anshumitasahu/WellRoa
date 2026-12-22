@@ -26,6 +26,7 @@ export const UserRegister = async (req: Request, res: Response) => {
         return res.status(201).json({
             success: true,
             message: "User Registered Successfully",
+            requiresProfileSetup: true,
             data: user
         })
     } catch (error) {

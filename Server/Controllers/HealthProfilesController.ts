@@ -3,7 +3,7 @@ import { prisma } from "../lib/prismaClient"
 
 export const CreateHealthProfile = async (req: Request, res: Response) => {
     try {
-        const { name, dateOfBirth, type, ongoingHealthIssue, medicalHistory } = req.body
+        const { name, dateOfBirth, type, ongoingHealthIssue, medicalHistory, symptoms, gender, bloodGroup } = req.body
         const userId = req.user?.id
 
         if (!userId) {
@@ -14,14 +14,25 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
             })
         }
 
+        const ownerProfile = await prisma.healthProfile.findFirst({
+            where: {
+                userId,
+                isOwner: true
+            }
+        })
+
         const createHealthProfile = await prisma.healthProfile.create({
             data: {
                 name,
                 userId,
                 dateOfBirth: new Date(req.body.dateOfBirth),
+                gender,
                 type,
+                bloodGroup,
                 ongoingHealthIssue,
-                medicalHistory
+                medicalHistory,
+                symptoms,
+                isOwner: !ownerProfile
             },
             include: {
                 user: true
@@ -34,6 +45,7 @@ export const CreateHealthProfile = async (req: Request, res: Response) => {
             data: createHealthProfile
         })
     } catch (error) {
+        console.log("CreateHealtProfile: ", error)
         return res.status(500).json({
             success: false,
             message: "Internal Error: CreateHealthProfile",

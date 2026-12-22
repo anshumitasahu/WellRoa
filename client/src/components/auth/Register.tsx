@@ -39,7 +39,7 @@ export default function Register() {
             setName("");
             setEmail("");
             setPassword("");
-            navigate("/me")
+            navigate("/createProfile")
         }
     })
 
@@ -47,7 +47,7 @@ export default function Register() {
 
     useEffect(() => {
         if (isSuccess) {
-            navigate('/me')
+            navigate('/createProfile')
         }
     }, [isSuccess])
 

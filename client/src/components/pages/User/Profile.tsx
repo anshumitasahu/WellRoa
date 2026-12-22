@@ -1,12 +1,12 @@
 import { ArrowLeft, EllipsisVertical } from "lucide-react";
-import { useGetUsersQuery } from "../../utils/GetUsers";
+import { useGetUsersQuery } from "../../../utils/GetUsers";
 import { useNavigate } from "react-router-dom";
-import { useGetHealthProfile } from "../../utils/GetHealthProfile";
+import { useGetHealthProfile } from "../../../utils/GetHealthProfile";
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import { API_ROUTES } from "../../lib/api";
-import type { UserQuery } from "../../types/types";
+import { API_ROUTES } from "../../../lib/api";
+import type { UserQuery } from "../../../types/types";
 
 export default function Profile() {
     const [isOpen, setIsOpen] = useState(false);

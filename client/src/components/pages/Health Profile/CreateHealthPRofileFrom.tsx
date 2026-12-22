@@ -12,6 +12,10 @@ export default function CreateHealthProfile() {
     const [type, setType] = useState<HealthProfileType>();
     const [ongoingHealthIssue, setOngoingHealthIssue] = useState("");
     const [medicalHistory, setMedicalHistory] = useState("");
+    const [symptoms, setSymptoms] = useState("");
+    const [gender, setGender] = useState("");
+    const [bloodGroup, setBloodGroup] = useState("");
+
     const [isNext, setIsNext] = useState(false);
 
     const createHealthProfile = useMutation({
@@ -44,6 +48,9 @@ export default function CreateHealthProfile() {
             type,
             ongoingHealthIssue,
             medicalHistory,
+            symptoms,
+            gender,
+            bloodGroup
         })
     }
 
@@ -64,29 +71,28 @@ export default function CreateHealthProfile() {
                         Create Member
                     </h1>
                 </div>
-                <div>
-                    <div className="flex items-center justify-center mb-10">
-                        <div className="flex flex-col items-center">
-                            <div className="bg-[#32cd32] w-4 h-4 rounded-full" />
-                            <span className="text-sm mt-2">Members Details</span>
+                <div className="w-full max-w-xs mx-auto mb-10">
+                    <div className="flex items-center justify-center px-10">
+                        <div className="bg-[#32cd32] w-4 h-4 rounded-full z-10" />
+                        <div className="relative flex-1 h-0.5  bg-neutral-300">
+                            <div
+                                className="transition-colors duration-300 ease-in-out"
+                                style={{
+                                    backgroundColor: isNext ? "#32cd32" : undefined,
+                                }}
+                            />
                         </div>
-
                         <div
-                            className="w-32 h-0.5 -mt-6 bg-neutral-300 transition-colors duration-300 ease-in-out"
+                            className="bg-neutral-300 w-4 h-4 rounded-full transition-colors duration-500 ease-in-out z-10"
                             style={{
                                 backgroundColor: isNext ? "#32cd32" : undefined,
                             }}
                         />
 
-                        <div className="flex flex-col items-center">
-                            <div
-                                className="bg-neutral-300 w-4 h-4 rounded-full transition-colors duration-500 ease-in-out"
-                                style={{
-                                    backgroundColor: isNext ? "#32cd32" : undefined,
-                                }}
-                            />
-                            <span className="text-sm mt-2">Additional Details</span>
-                        </div>
+                    </div>
+                    <div className="flex justify-between text-sm mt-2">
+                        <span className="text-sm mt-2 text-neutral-800">Members Details</span>
+                        <span className={`transition-colors duration-300 ${isNext ? "text-sm mt-2" : "text-neutral-500"}`}>Additional Details</span>
                     </div>
                 </div>
                 <div

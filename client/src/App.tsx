@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Login from "./components/auth/LoginPage"
 import HomePage from "./components/pages/HomePage"
-import Profile from "./components/pages/Profile"
+import Profile from "./components/pages/User/Profile"
 import MedicineInventory from "./components/pages/MedicineInventory"
 import HealthProfile from "./components/pages/Health Profile/HealthProfile"
 import TableHealthProfile from "./components/pages/Health Profile/TableHealthProfile"
@@ -9,6 +9,7 @@ import CreateHealthProfile from "./components/pages/Health Profile/CreateHealthP
 import CreateMedicine from "./components/pages/CreateMedicines"
 import Auth from "./components/auth/Auth"
 import Register from "./components/auth/Register"
+import CreateUserProfile from "./components/pages/User/CreateUserProfile"
 
 function App() {
 
@@ -26,6 +27,7 @@ function App() {
             <Route path="/createHealthProfile" element={<CreateHealthProfile />} />
             <Route path="/createMed" element={<CreateMedicine />} />
             <Route path="/" element={<Register />} />
+            <Route path="/createProfile" element={<CreateUserProfile />} />
           </Routes>
         </Auth>
       </BrowserRouter>

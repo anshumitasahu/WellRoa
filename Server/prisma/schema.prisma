@@ -13,10 +13,10 @@ datasource db {
 }
 
 model User {
-  id          String   @id @default(uuid())
-  name        String
-  email       String   @unique
-  password    String
+  id       String @id @default(uuid())
+  name     String
+  email    String @unique
+  password String
 
   healthProfiles HealthProfile[]
   medicines      Medicine[]
@@ -66,6 +66,8 @@ model HealthProfile {
   ongoingHealthIssue String?
   medicalHistory     String?
   symptoms           String?
+
+  isOwner Boolean @default(false)
 
   ongoingMedicines OngoingMedicine[]
   vaccines         Vaccine[]

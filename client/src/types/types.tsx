@@ -55,9 +55,12 @@ export interface HealthProfile {
 export interface HealthProfileQuery {
     name: string;
     dateOfBirth: string;
+    gender: string;
+    bloodGroup: string | null;
     type: HealthProfileType;
     ongoingHealthIssue: string | null;
     medicalHistory: string | null;
+    symptoms: string | null;
 }
 
 export interface HealthProfileQueryResponse {

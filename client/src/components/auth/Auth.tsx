@@ -4,6 +4,7 @@ import { API_ROUTES } from "../../lib/api"
 import { Loader } from "lucide-react"
 import { Navigate, useLocation } from "react-router-dom"
 import type { ReactNode } from "react"
+// import { useGetUsersQuery } from "../../utils/GetUsers"
 
 
 export default function Auth({
@@ -25,6 +26,8 @@ export default function Auth({
         retry: false,
     })
 
+    // const users = useGetUsersQuery();
+
     if (isLoading) {
         return <div
             className="w-screen h-100 flex  justify-center items-center"
@@ -44,7 +47,7 @@ export default function Auth({
 
 
     if (isSuccess) {
-        const ALLOWED_PATHS = ["/me", "/home", "/healthProfile", "/healthProfile/:id", "/createHealthProfile", "/createMed", "/medicine-inventory"];
+        const ALLOWED_PATHS = ["/me", "/home", "/healthProfile", "/healthProfile/:id", "/createHealthProfile", "/createMed", "/medicine-inventory", "/createProfile"];
 
         const isAllowed = ALLOWED_PATHS.includes(location.pathname) || /^\/healthProfile\/[^/]+$/.test(location.pathname);
 
