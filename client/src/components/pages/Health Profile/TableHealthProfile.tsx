@@ -48,10 +48,6 @@ export default function TableHealthProfile() {
 
 	const columns: ColumnDef<HealthProfileItem>[] = [
 		{
-			accessorKey: "id",
-			header: "ID"
-		},
-		{
 			accessorKey: "name",
 			header: "Name"
 		},
@@ -148,7 +144,7 @@ export default function TableHealthProfile() {
 					size={22}
 					onClick={() => navigate(-1)}
 				/>
-				<h1 className="text-lg font-semibold">Members jklsjdfklsjdlkfj</h1>
+				<h1 className="text-lg font-semibold">Members</h1>
 			</div>
 
 			<div className="flex justify-between items-center mt-4">

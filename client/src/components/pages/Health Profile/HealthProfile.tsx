@@ -1,12 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import axios from "axios"
-import type { HealthProfileByIdQueryResponse, HealthProfileQuery, HealthProfileType } from "../../../types/types"
+import type { HealthProfileByIdQueryResponse, HealthProfileType } from "../../../types/types"
 import { API_ROUTES } from "../../../lib/api"
 import { useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, EllipsisVertical, Pen, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import CreateOngoingMeds from "../CreateOngoingMeds"
 import InfoOngoingMeds from "../InfoOngoingMeds"
+
+export interface HealthProfileQuery {
+    name: string;
+    dateOfBirth: string;
+    type: HealthProfileType;
+    ongoingHealthIssue: string | null;
+    medicalHistory: string | null;
+}
 
 export const useGetHealthProfileById = (id: string) => {
     return useQuery({

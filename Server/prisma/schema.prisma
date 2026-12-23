@@ -107,6 +107,7 @@ model Vaccine {
   id              String @id @default(uuid())
   userId          String
   healthProfileId String
+  name            String
   takingFor       String
 
   healthProfile HealthProfile @relation(fields: [healthProfileId], references: [id], onDelete: Cascade)

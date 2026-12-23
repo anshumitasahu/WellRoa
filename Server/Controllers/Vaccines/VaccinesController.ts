@@ -5,7 +5,7 @@ export const CreateVaccine = async (req: Request, res: Response) => {
   try {
     const userId = req.user?.id
     const healthProfileId = req.params.id
-    const { takingFor } = req.body;
+    const { takingFor, name } = req.body;
 
     if (!healthProfileId) {
       return res.status(401).json({
@@ -32,6 +32,7 @@ export const CreateVaccine = async (req: Request, res: Response) => {
 
     const createVaccine = await prisma.vaccine.create({
       data: {
+        name,
         takingFor,
         userId: userId,
         healthProfileId: healthProfileId
@@ -50,6 +51,41 @@ export const CreateVaccine = async (req: Request, res: Response) => {
       status: false,
       message: "Internal Error: CreateVaccine",
       data: error
+    })
+  }
+}
+
+export const GetAllVaccines = async (req: Request, res: Response) => {
+  try {
+    const userId = req.user?.id
+
+    if (!userId) {
+      return res.status(401).json({
+        message: "User Profile Id not found"
+      })
+    }
+
+    const getAllVaccines = await prisma.vaccine.findMany({
+      where: {
+        userId: userId
+      },
+      include: {
+        healthProfile: true,
+        vaccineDoses: true
+      }
+    })
+
+    return res.status(200).json({
+      success: true,
+      message: "Successfully fetched all Vaccines",
+      data: getAllVaccines
+    })
+  } catch (error) {
+    console.log("GetAllVaccines :", error)
+    return res.status(500).json({
+      success: false,
+      message: "Internal Error: GetAllVaccines",
+      data: null
     })
   }
 }

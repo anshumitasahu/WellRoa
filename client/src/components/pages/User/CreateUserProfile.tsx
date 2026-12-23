@@ -9,7 +9,7 @@ export default function CreateUserProfile() {
   const [name, setName] = useState("Me");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [gender, setGender] = useState("");
-  const [type, setType] = useState<HealthProfileType>();
+  const [type, setType] = useState<HealthProfileType>("HUMAN");
   const [bloodGroup, setBloodGroup] = useState("");
   const [ongoingHealthIssue, setOngoingHealthIssue] = useState("");
   const [medicalHistory, setMedicalHistory] = useState("");
@@ -37,7 +37,7 @@ export default function CreateUserProfile() {
   })
 
   const handleCreateHealthProfile = () => {
-    if (!dateOfBirth || !type || !name) {
+    if (!type) {
       return alert("Enter detailes")
     };
 

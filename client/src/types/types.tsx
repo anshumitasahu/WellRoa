@@ -156,3 +156,37 @@ export interface MedicineUpdateQuery {
     remainingQuantity: number,
     initialQuantity: number
 }
+
+export interface Vaccine {
+    id: string;
+    name: string;
+    takingFor: string;
+    createdAt: Date;
+    createdBy: string;
+    updatedAt: Date;
+    updatedBy: string;
+    isActive: boolean;
+    userId: string;
+    healthProfileId: string;
+    healthProfile: HealthProfile;
+    vaccineDoses: VaccinesDose[];
+}
+
+export interface VaccineQueryResponse extends Response {
+    data: Vaccine[];
+}
+
+export interface VaccinesDose {
+    id: string;
+    createdAt: Date;
+    createdBy: string;
+    updatedAt: Date;
+    updatedBy: string;
+    isActive: boolean;
+    doseNumber: number;
+    scheduledDate: Date;
+    takenAt: Date | null;
+    notes: string | null;
+    vaccineId: string;
+    vaccine: Vaccine;
+}

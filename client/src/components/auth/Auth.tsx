@@ -47,7 +47,7 @@ export default function Auth({
 
 
     if (isSuccess) {
-        const ALLOWED_PATHS = ["/me", "/home", "/healthProfile", "/healthProfile/:id", "/createHealthProfile", "/createMed", "/medicine-inventory", "/createProfile"];
+        const ALLOWED_PATHS = ["/me", "/home", "/healthProfile", "/healthProfile/:id", "/createHealthProfile", "/createMed", "/medicine-inventory", "/createProfile", "/vaccine"];
 
         const isAllowed = ALLOWED_PATHS.includes(location.pathname) || /^\/healthProfile\/[^/]+$/.test(location.pathname);
 

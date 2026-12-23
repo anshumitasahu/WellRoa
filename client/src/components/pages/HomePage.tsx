@@ -98,7 +98,9 @@ export default function HomePage() {
                             <p className="text-xl">
                                 Vaccines
                             </p>
-                            <ArrowUpRight className="text-neutral-400 hover:text-neutral-700" size={20} />
+                            <ArrowUpRight className="text-neutral-400 hover:text-neutral-700" size={20}
+                            onClick={() => navigate("/vaccine")}
+                            />
                         </div>
                         <p>2/30</p>
                     </div>

@@ -10,6 +10,7 @@ import CreateMedicine from "./components/pages/CreateMedicines"
 import Auth from "./components/auth/Auth"
 import Register from "./components/auth/Register"
 import CreateUserProfile from "./components/pages/User/CreateUserProfile"
+import VaccinesTable from "./components/pages/VaccinesTable"
 
 function App() {
 
@@ -28,6 +29,7 @@ function App() {
             <Route path="/createMed" element={<CreateMedicine />} />
             <Route path="/" element={<Register />} />
             <Route path="/createProfile" element={<CreateUserProfile />} />
+            <Route path="/vaccine" element={<VaccinesTable />} />
           </Routes>
         </Auth>
       </BrowserRouter>
