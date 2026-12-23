@@ -29,6 +29,7 @@ export const middleWare = (req: Request, res: Response, next: NextFunction) => {
 
         next();
     } catch (error) {
+        console.log("MiddleWare: ", error)
         return res.status(500).json({
             success: false,
             message: "Internal Error: MiddleWare"

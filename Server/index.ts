@@ -9,6 +9,7 @@ import UserRoutes from "./Routes/UserRoutes";
 import HealthProfileRoutes from "./Routes/HealthProfileRoutes";
 import MedicineRoutes from "./Routes/MedicineRoutes";
 import OngoingMedicine from "./Routes/OngoingMedicine";
+import VaccineRoutes from "./Routes/VaccinesRoutes";
 
 const app: Express = express();
 const PORT = 3000;
@@ -27,8 +28,7 @@ app.use('/user', UserRoutes);
 app.use('/api/healthProfile', HealthProfileRoutes);
 app.use('/api/medicine', MedicineRoutes);
 app.use('/api/ongoingMeds', OngoingMedicine);
-
-
+app.use('/api/vaccine', VaccineRoutes);
 
 app.get("/", (req: Request, res: Response) => {
     res.json({
