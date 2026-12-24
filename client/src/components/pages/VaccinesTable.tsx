@@ -85,6 +85,14 @@ export default function VaccinesTable() {
     getPaginationRowModel: getPaginationRowModel(),
   })
 
+  if (isLoading) {
+    return <p>Loading...</p>
+  }
+
+  if (isError) {
+    return <p>Error fetching vaccines</p>
+  }
+
   return (
     <div className="p-4">
       <div className="flex gap-3 items-center">

@@ -3,6 +3,7 @@ import { useGetUsersQuery } from "../../utils/GetUsers";
 import { useGetHealthProfile } from "../../utils/GetHealthProfile";
 import { useGetMedicinesQuery } from "../../utils/GetMedicines";
 import { useNavigate } from "react-router-dom";
+import { useGetVaccine } from "./VaccinesTable";
 
 export default function HomePage() {
     const navigate = useNavigate();
@@ -33,6 +34,17 @@ export default function HomePage() {
         if (!word) return null;
         return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
     }
+
+    const { data: vaccineRespone } = useGetVaccine();
+    const vaccine = vaccineRespone?.data ?? []
+
+    // const doseNumberinArray = vaccine.map((dose) => {
+    //     return dose.vaccineDoses.length
+    // })
+    // const doseNumber = doseNumberinArray.reduce((acc, curr) => acc + curr, 0)
+
+
+    // console.log(doseNumber)
     return (
         <div className="p-12">
             <div className="flex justify-between items-center">
@@ -99,10 +111,10 @@ export default function HomePage() {
                                 Vaccines
                             </p>
                             <ArrowUpRight className="text-neutral-400 hover:text-neutral-700" size={20}
-                            onClick={() => navigate("/vaccine")}
+                                onClick={() => navigate("/vaccine")}
                             />
                         </div>
-                        <p>2/30</p>
+                        <p>{vaccine.length}</p>
                     </div>
                 </div>
             </div>

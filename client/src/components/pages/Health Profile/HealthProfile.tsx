@@ -211,6 +211,41 @@ export default function HealthProfile() {
                 </div>
             </div>
 
+            {/* vaccine */}
+            <div className="bg-[#F5F8F3] rounded-2xl mt-10 py-10 mx-20 px-5 shadow-sm border border-[#E5EDE3] relative">
+                <div className="flex gap-4 w-full">
+                    <div className="w-full">
+                        <h1 className="text-lg font-bold">
+                            Vaccines to be taken
+                        </h1>
+                        <div className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs mb-3 flex justify-between">
+                            <div>
+                                <p className="text-lg">RIG</p>
+                                <p className="text-neutral-800 text-sm">Rabies Prevention </p>
+                            </div>
+                            <div>
+                                1/3 <span className="text-neutral-700">Dose Completed</span>
+                            </div>
+                            <div>
+                                12/3/2026
+                            </div>
+                            <div>
+                                <EllipsisVertical />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="w-full">
+                        <h1 className="text-lg font-bold">
+                            Vaccines already taken
+                        </h1>
+                        <div className="border border-neutral-100 p-4 rounded-xl bg-white shadow-xs mb-3">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
             {/*Onging meds class*/}
             <div className="px-5 flex flex-col gap-3 bg-[#F5F8F3]/80 py-10 mt-10 mx-20 rounded-2xl shadow-sm border border-[#E5EDE3] relative">
                 <div className="flex justify-between items-center">
@@ -277,7 +312,11 @@ export default function HealthProfile() {
                             </div>
                         ))
                     ) : (
-                        "No Ongoing Medicines"
+                        <div
+                            className="border border-neutral-100 p-4 rounded-xl my-3 bg-white shadow-xs"
+                        >
+                            No Ongoing Medicines
+                        </div>
                     )}
                     {/*Open Info Of Ongoing Meds Modal*/}
                     {

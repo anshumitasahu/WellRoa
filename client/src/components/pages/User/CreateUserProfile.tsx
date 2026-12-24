@@ -53,7 +53,7 @@ export default function CreateUserProfile() {
     })
   }
 
-  const isNotValid = !name || !type || !dateOfBirth;
+  const isNotValid = !type || !dateOfBirth || !gender;
 
   const profileTypes: HealthProfileType[] = ["HUMAN", "PET"];
 
