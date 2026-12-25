@@ -31,7 +31,8 @@ export const API_ROUTES = {
     },
     VACCINES: {
         POST: (id: string) => `${API_BASE}/api/vaccine/post/${id}`,
-        GET: `${API_BASE}/api/vaccine/get`
+        GET: `${API_BASE}/api/vaccine/get`,
+        GETBYID: (id: string) => `${API_BASE}/api/vaccine/get/${id}`,
     },
     VACCINEDOSE: {
         POST: (id: string) => `${API_BASE}/api/vaccine/postDose/${id}`,

@@ -89,3 +89,46 @@ export const GetAllVaccines = async (req: Request, res: Response) => {
     })
   }
 }
+
+export const GetVaccinesById = async (req: Request, res: Response) => {
+  try {
+    const userId = req.user?.id
+    const healthProfileId = req.params.id
+
+    if (!userId) {
+      return res.status(401).json({
+        message: "User Profile Id not found"
+      })
+    }
+
+    if (typeof healthProfileId !== "string") {
+      return res.status(400).json({
+        message: "Invalid HealthProfile ID"
+      });
+    }
+
+    const getVaccinesById = await prisma.vaccine.findMany({
+      where: {
+        userId: userId,
+        healthProfileId: healthProfileId
+      },
+      include: {
+        vaccineDoses: true
+      }
+    })
+
+    return res.status(200).json({
+      success: true,
+      message: "Successfully fetched Vaccines by profile id",
+      data: getVaccinesById
+    })
+
+  } catch (error) {
+    console.log("GetVaccinesById :", error)
+    return res.status(500).json({
+      success: false,
+      message: "Internal Error: GetVaccinesById",
+      data: null
+    })
+  }
+}

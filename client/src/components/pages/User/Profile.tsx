@@ -70,6 +70,10 @@ export default function Profile() {
         }
     })
 
+    const profileRes = useGetHealthProfile()
+
+    const profile = profileRes.data?.data ?? []
+
 
     const { mutate, isSuccess } = logoutUser;
 
@@ -183,11 +187,11 @@ export default function Profile() {
                             }
                             <div className="bg-white px-4 py-2 rounded-xl shadow-xs">
                                 <p className="font-semibold">Gender:</p>
-                                <p className="text-lg">Female</p>
+                                <p className="text-lg">Male</p>
                             </div>
                             <div className="bg-white px-4 py-2 rounded-xl shadow-xs">
                                 <p className="font-semibold">Date Of Birth:</p>
-                                <p className="text-lg">13 april 2008</p>
+                                <p className="text-lg">28 Oct 1999</p>
 
                             </div>
                         </div>

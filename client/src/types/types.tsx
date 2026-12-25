@@ -172,8 +172,26 @@ export interface Vaccine {
     vaccineDoses: VaccinesDose[];
 }
 
+export interface VaccineById {
+    id: string;
+    name: string;
+    takingFor: string;
+    createdAt: Date;
+    createdBy: string;
+    updatedAt: Date;
+    updatedBy: string;
+    isActive: boolean;
+    userId: string;
+    healthProfileId: string;
+    vaccineDoses: VaccinesDose[];
+}
+
 export interface VaccineQueryResponse extends Response {
     data: Vaccine[];
+}
+
+export interface VaccineQueryForIdResponse extends Response {
+    data: VaccineById[];
 }
 
 export interface VaccinesDose {
